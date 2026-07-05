@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion Produits - StyleShop Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="../index.html" class="logo" style="font-size:1.15rem">Style<span>Shop</span> <span style="font-size:0.7rem;color:var(--gray-400);font-weight:400">Admin</span></a>
+      <button class="menu-btn admin-menu-toggle">☰</button>
+      <nav class="nav">
+        <span style="font-size:0.85rem;color:var(--gray-500)">admin@styleshop.fr</span>
+        <a href="../connexion.html" style="font-size:0.85rem">Déconnexion</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="nav-label">Navigation</div>
+      <a href="dashboard.html">📊 Dashboard</a>
+      <a href="produits.html" class="active">📦 Produits</a>
+      <a href="commandes.html">📋 Commandes</a>
+      <a href="#">👥 Utilisateurs</a>
+      <div class="nav-label">Client</div>
+      <a href="../index.html">🏠 Voir le site</a>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-header">
+        <h1>Produits</h1>
+        <button class="btn btn-primary">+ Ajouter un produit</button>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+        <input type="text" class="input" placeholder="Rechercher un produit..." style="max-width:320px">
+        <select class="sort-select">
+          <option>Toutes les catégories</option>
+          <option>Vêtements</option>
+          <option>Chaussures</option>
+          <option>Accessoires</option>
+        </select>
+      </div>
+
+      <div class="card" style="padding:0;overflow:hidden">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Nom</th>
+              <th>Prix</th>
+              <th>Stock</th>
+              <th>Catégorie</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-size:1.5rem">👕</td>
+              <td><strong>T-Shirt Blanc Premium</strong></td>
+              <td>29,99 €</td>
+              <td>45</td>
+              <td>Vêtements</td>
+              <td>
+                <div class="admin-actions">
+                  <button class="btn btn-ghost btn-sm">✎</button>
+                  <button class="btn btn-ghost btn-sm" style="color:var(--red-500)">🗑</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="font-size:1.5rem">👖</td>
+              <td><strong>Jean Bleu Slim</strong></td>
+              <td>49,99 €</td>
+              <td>12</td>
+              <td>Vêtements</td>
+              <td>
+                <div class="admin-actions">
+                  <button class="btn btn-ghost btn-sm">✎</button>
+                  <button class="btn btn-ghost btn-sm" style="color:var(--red-500)">🗑</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="font-size:1.5rem">🧢</td>
+              <td><strong>Casquette Street Noir</strong></td>
+              <td>19,99 €</td>
+              <td>78</td>
+              <td>Accessoires</td>
+              <td>
+                <div class="admin-actions">
+                  <button class="btn btn-ghost btn-sm">✎</button>
+                  <button class="btn btn-ghost btn-sm" style="color:var(--red-500)">🗑</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="font-size:1.5rem">👟</td>
+              <td><strong>Sneakers Classic White</strong></td>
+              <td>89,99 €</td>
+              <td>23</td>
+              <td>Chaussures</td>
+              <td>
+                <div class="admin-actions">
+                  <button class="btn btn-ghost btn-sm">✎</button>
+                  <button class="btn btn-ghost btn-sm" style="color:var(--red-500)">🗑</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="font-size:1.5rem">🧥</td>
+              <td><strong>Veste en Jean</strong></td>
+              <td>79,99 €</td>
+              <td>8</td>
+              <td>Vêtements</td>
+              <td>
+                <div class="admin-actions">
+                  <button class="btn btn-ghost btn-sm">✎</button>
+                  <button class="btn btn-ghost btn-sm" style="color:var(--red-500)">🗑</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="font-size:1.5rem">👜</td>
+              <td><strong>Sac à Main</strong></td>
+              <td>59,99 €</td>
+              <td>34</td>
+              <td>Accessoires</td>
+              <td>
+                <div class="admin-actions">
+                  <button class="btn btn-ghost btn-sm">✎</button>
+                  <button class="btn btn-ghost btn-sm" style="color:var(--red-500)">🗑</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination" style="justify-content:flex-end;margin-top:20px">
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn">▶</button>
+      </div>
+
+      <div style="margin-top:32px" class="card">
+        <h3 style="font-size:0.9rem;font-weight:600;margin-bottom:16px">Ajouter / Modifier un produit</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="form-group">
+            <label class="form-label">Nom du produit</label>
+            <input type="text" class="input" placeholder="T-Shirt Blanc Premium">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Prix (€)</label>
+            <input type="number" class="input" placeholder="29.99">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Stock</label>
+            <input type="number" class="input" placeholder="45">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Catégorie</label>
+            <select class="input">
+              <option>Vêtements</option>
+              <option>Chaussures</option>
+              <option>Accessoires</option>
+            </select>
+          </div>
+          <div class="form-group" style="grid-column:1/-1">
+            <label class="form-label">Description</label>
+            <textarea class="input" rows="3" placeholder="Description du produit..."></textarea>
+          </div>
+          <div class="form-group" style="grid-column:1/-1">
+            <label class="form-label">Image</label>
+            <input type="file" class="input" style="padding-top:8px">
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:16px">
+          <button class="btn btn-primary">Enregistrer</button>
+          <button class="btn btn-secondary">Annuler</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

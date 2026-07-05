@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T-Shirt Blanc Premium - StyleShop</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">Style<span>Shop</span></a>
+      <button class="menu-btn">☰</button>
+      <nav class="nav">
+        <a href="index.html">Accueil</a>
+        <a href="catalogue.html">Catalogue</a>
+        <a href="compte.html">Mon Compte</a>
+        <div class="nav-icons">
+          <a href="catalogue.html">🔍</a>
+          <a href="panier.html">🛒<span class="cart-badge">0</span></a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="product-detail container">
+    <div class="breadcrumb">
+      <a href="index.html">Accueil</a>
+      <span>›</span>
+      <a href="catalogue.html">Catalogue</a>
+      <span>›</span>
+      <a href="catalogue.html?cat=vetements">Vêtements</a>
+      <span>›</span>
+      <span>T-Shirt Blanc Premium</span>
+    </div>
+
+    <div class="product-detail-layout">
+      <div class="product-gallery">
+        <div class="main-img">👕</div>
+        <div class="thumbnails">
+          <div class="thumb active">👕</div>
+          <div class="thumb">👚</div>
+          <div class="thumb">🔄</div>
+        </div>
+      </div>
+
+      <div class="product-info-detail">
+        <h1>T-Shirt Blanc Premium</h1>
+        <div class="rating-row">
+          <span class="rating">★★★★☆</span>
+          <span>24 avis</span>
+        </div>
+        <p class="price-large">29,99 €</p>
+
+        <p class="product-description">
+          T-shirt en coton biologique peigné, coupe regular. Col rond renforcé, coutures doubles.
+          Un essentiel intemporel pour un look minimaliste et soigné.
+        </p>
+
+        <div class="variant-group">
+          <label>Taille</label>
+          <div class="variant-options">
+            <button class="variant-btn">XS</button>
+            <button class="variant-btn active">S</button>
+            <button class="variant-btn">M</button>
+            <button class="variant-btn">L</button>
+            <button class="variant-btn">XL</button>
+          </div>
+        </div>
+
+        <div class="variant-group">
+          <label>Couleur</label>
+          <div class="variant-options">
+            <div class="color-swatch active" style="background:#FFFFFF"></div>
+            <div class="color-swatch" style="background:#000000"></div>
+            <div class="color-swatch" style="background:#2563EB"></div>
+            <div class="color-swatch" style="background:#EF4444"></div>
+          </div>
+        </div>
+
+        <div class="variant-group">
+          <label>Quantité</label>
+          <div class="quantity-selector">
+            <button>−</button>
+            <input type="text" value="1" readonly>
+            <button>+</button>
+          </div>
+        </div>
+
+        <div class="product-actions">
+          <button class="btn btn-primary btn-lg" onclick="addToCart('T-Shirt Blanc Premium', 29.99, 'Blanc / S', '👕')" style="flex:1">Ajouter au panier</button>
+          <button class="btn btn-secondary btn-lg" onclick="addToCart('T-Shirt Blanc Premium', 29.99, 'Blanc / S', '👕')">Acheter maintenant</button>
+        </div>
+
+        <div style="font-size:0.8rem;color:var(--gray-500);border-top:1px solid var(--gray-200);padding-top:16px">
+          <p>✓ Livraison gratuite dès 50 €</p>
+          <p>✓ Retours sous 30 jours</p>
+          <p>✓ Paiement sécurisé</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" style="color:var(--white);font-size:1.25rem">Style<span style="color:var(--blue-300)">Shop</span></a>
+          <p>Votre destination mode préférée.</p>
+        </div>
+        <div>
+          <h4>Liens</h4>
+          <a href="catalogue.html">Catalogue</a>
+          <a href="compte.html">Mon Compte</a>
+          <a href="panier.html">Panier</a>
+        </div>
+        <div>
+          <h4>Aide</h4>
+          <a href="#">Contact</a>
+          <a href="#">Livraison</a>
+          <a href="#">Retours</a>
+        </div>
+        <div>
+          <h4>Légal</h4>
+          <a href="#">Mentions légales</a>
+          <a href="#">CGV</a>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2025 StyleShop. Tous droits réservés.</div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StyleShop - Vêtements & Accessoires</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">Style<span>Shop</span></a>
+      <button class="menu-btn">☰</button>
+      <nav class="nav">
+        <a href="index.html" class="active">Accueil</a>
+        <a href="catalogue.html">Catalogue</a>
+        <a href="compte.html">Mon Compte</a>
+        <div class="nav-icons">
+          <a href="catalogue.html">🔍</a>
+          <a href="panier.html">🛒<span class="cart-badge">0</span></a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Nouvelle Collection Été</h1>
+      <p>Découvrez les tendances de la saison avec des pièces modernes et intemporelles pour homme et femme.</p>
+      <a href="catalogue.html" class="btn btn-lg" style="background:var(--white);color:var(--blue-600)">Découvrir →</a>
+    </div>
+  </section>
+
+  <section class="categories">
+    <div class="container">
+      <h2 class="section-title">Catégories</h2>
+      <p class="section-subtitle">Explorez notre sélection par catégorie</p>
+      <div class="categories-grid">
+        <div class="category-card" onclick="location.href='catalogue.html?cat=vetements'">
+          <div class="category-icon">👕</div>
+          <h3>Vêtements</h3>
+          <p>T-shirts, jeans, vestes et plus</p>
+        </div>
+        <div class="category-card" onclick="location.href='catalogue.html?cat=chaussures'">
+          <div class="category-icon">👟</div>
+          <h3>Chaussures</h3>
+          <p>Sneakers, boots, sandales</p>
+        </div>
+        <div class="category-card" onclick="location.href='catalogue.html?cat=accessoires'">
+          <div class="category-icon">🎒</div>
+          <h3>Accessoires</h3>
+          <p>Sacs, bijoux, casquettes</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="products">
+    <div class="container">
+      <div class="products-header">
+        <div>
+          <h2 class="section-title">Produits Vedettes</h2>
+          <p class="section-subtitle" style="margin-bottom:0">Les incontournables du moment</p>
+        </div>
+        <a href="catalogue.html" class="btn btn-secondary">Voir tout</a>
+      </div>
+      <div class="product-grid">
+        <div class="product-card" onclick="location.href='produit.html?id=1'">
+          <div class="product-img">👕</div>
+          <div class="product-info">
+            <p class="category-tag">Vêtements</p>
+            <h3>T-Shirt Blanc Premium</h3>
+            <div class="rating">★★★★☆</div>
+            <p class="price">29,99 €</p>
+          </div>
+        </div>
+        <div class="product-card" onclick="location.href='produit.html?id=2'">
+          <div class="product-img">👖</div>
+          <div class="product-info">
+            <p class="category-tag">Vêtements</p>
+            <h3>Jean Bleu Slim</h3>
+            <div class="rating">★★★★★</div>
+            <p class="price">49,99 €</p>
+          </div>
+        </div>
+        <div class="product-card" onclick="location.href='produit.html?id=3'">
+          <div class="product-img">👟</div>
+          <div class="product-info">
+            <p class="category-tag">Chaussures</p>
+            <h3>Sneakers Classic White</h3>
+            <div class="rating">★★★★☆</div>
+            <p class="price">89,99 €</p>
+          </div>
+        </div>
+        <div class="product-card" onclick="location.href='produit.html?id=4'">
+          <div class="product-img">🧢</div>
+          <div class="product-info">
+            <p class="category-tag">Accessoires</p>
+            <h3>Casquette Street Noir</h3>
+            <div class="rating">★★★☆☆</div>
+            <p class="price">19,99 €</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" style="color:var(--white);font-size:1.25rem">Style<span style="color:var(--blue-300)">Shop</span></a>
+          <p>Votre destination mode préférée. Des vêtements, chaussures et accessoires pour tous les styles.</p>
+        </div>
+        <div>
+          <h4>Liens</h4>
+          <a href="catalogue.html">Catalogue</a>
+          <a href="compte.html">Mon Compte</a>
+          <a href="panier.html">Panier</a>
+        </div>
+        <div>
+          <h4>Aide</h4>
+          <a href="#">Contact</a>
+          <a href="#">Livraison</a>
+          <a href="#">Retours</a>
+          <a href="#">FAQ</a>
+        </div>
+        <div>
+          <h4>Légal</h4>
+          <a href="#">Mentions légales</a>
+          <a href="#">CGV</a>
+          <a href="#">Politique de confidentialité</a>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2025 StyleShop. Tous droits réservés.</div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

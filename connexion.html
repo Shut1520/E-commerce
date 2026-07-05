@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion - StyleShop</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">Style<span>Shop</span></a>
+      <button class="menu-btn">☰</button>
+      <nav class="nav">
+        <a href="index.html">Accueil</a>
+        <a href="catalogue.html">Catalogue</a>
+        <a href="compte.html" class="active">Mon Compte</a>
+        <div class="nav-icons">
+          <a href="catalogue.html">🔍</a>
+          <a href="panier.html">🛒<span class="cart-badge">0</span></a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="auth-page">
+    <div class="auth-card">
+      <h1>Bienvenue</h1>
+      <p class="auth-subtitle">Connectez-vous ou créez un compte</p>
+
+      <div class="auth-tabs">
+        <div class="auth-tab active" data-target="login-form">Connexion</div>
+        <div class="auth-tab" data-target="register-form">Inscription</div>
+      </div>
+
+      <div id="login-form" class="auth-form">
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="input" placeholder="exemple@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mot de passe</label>
+          <input type="password" class="input" placeholder="••••••••">
+        </div>
+        <a href="compte.html" class="btn btn-primary btn-block">Se connecter</a>
+        <p class="auth-footer">Mot de passe oublié ? <a href="#">Réinitialiser</a></p>
+      </div>
+
+      <div id="register-form" class="auth-form" style="display:none">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Prénom</label>
+            <input type="text" class="input" placeholder="Jean">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nom</label>
+            <input type="text" class="input" placeholder="Dupont">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="input" placeholder="exemple@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mot de passe</label>
+          <input type="password" class="input" placeholder="••••••••">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirmer le mot de passe</label>
+          <input type="password" class="input" placeholder="••••••••">
+        </div>
+        <a href="compte.html" class="btn btn-primary btn-block">Créer mon compte</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" style="color:var(--white);font-size:1.25rem">Style<span style="color:var(--blue-300)">Shop</span></a>
+          <p>Votre destination mode préférée.</p>
+        </div>
+        <div>
+          <h4>Liens</h4>
+          <a href="catalogue.html">Catalogue</a>
+          <a href="compte.html">Mon Compte</a>
+          <a href="panier.html">Panier</a>
+        </div>
+        <div>
+          <h4>Aide</h4>
+          <a href="#">Contact</a>
+          <a href="#">Livraison</a>
+          <a href="#">Retours</a>
+        </div>
+        <div>
+          <h4>Légal</h4>
+          <a href="#">Mentions légales</a>
+          <a href="#">CGV</a>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2025 StyleShop. Tous droits réservés.</div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

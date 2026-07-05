@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin - StyleShop</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="../index.html" class="logo" style="font-size:1.15rem">Style<span>Shop</span> <span style="font-size:0.7rem;color:var(--gray-400);font-weight:400">Admin</span></a>
+      <button class="menu-btn admin-menu-toggle">☰</button>
+      <nav class="nav">
+        <span style="font-size:0.85rem;color:var(--gray-500)">admin@styleshop.fr</span>
+        <a href="../connexion.html" style="font-size:0.85rem">Déconnexion</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="nav-label">Navigation</div>
+      <a href="dashboard.html" class="active">📊 Dashboard</a>
+      <a href="produits.html">📦 Produits</a>
+      <a href="commandes.html">📋 Commandes</a>
+      <a href="#">👥 Utilisateurs</a>
+      <div class="nav-label">Client</div>
+      <a href="../index.html">🏠 Voir le site</a>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-header">
+        <h1>Dashboard</h1>
+        <select class="sort-select">
+          <option>Cette semaine</option>
+          <option selected>Ce mois</option>
+          <option>Cette année</option>
+        </select>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <p class="kpi-label">Ventes du mois</p>
+          <p class="kpi-value">1 247</p>
+          <p class="kpi-change up">↑ 12% vs mois dernier</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">Commandes aujourd'hui</p>
+          <p class="kpi-value">89</p>
+          <p class="kpi-change up">↑ 5% vs hier</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">Nouvelles commandes</p>
+          <p class="kpi-value">12</p>
+          <p class="kpi-change down">↓ 3% vs hier</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">Clients total</p>
+          <p class="kpi-value">3 450</p>
+          <p class="kpi-change up">↑ 8% vs mois dernier</p>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-bottom:32px">
+        <div class="card">
+          <h3 style="font-size:0.9rem;font-weight:600;margin-bottom:16px">Évolution des ventes (30 jours)</h3>
+          <div class="chart-placeholder">📈 Graphique d'évolution des ventes</div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:0.9rem;font-weight:600;margin-bottom:16px">Répartition des ventes</h3>
+          <div class="chart-placeholder">🥧 Graphique circulaire</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:0.9rem;font-weight:600;margin-bottom:16px">Dernières commandes</h3>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>N° commande</th>
+              <th>Client</th>
+              <th>Date</th>
+              <th>Total</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#1050</td>
+              <td>Dupont Jean</td>
+              <td>05/07/2025</td>
+              <td>89,90 €</td>
+              <td><span class="status-badge status-pending">En préparation</span></td>
+            </tr>
+            <tr>
+              <td>#1049</td>
+              <td>Martin Sophie</td>
+              <td>04/07/2025</td>
+              <td>45,00 €</td>
+              <td><span class="status-badge status-delivered">Expédiée</span></td>
+            </tr>
+            <tr>
+              <td>#1048</td>
+              <td>Durand Pierre</td>
+              <td>03/07/2025</td>
+              <td>129,00 €</td>
+              <td><span class="status-badge status-pending">En attente</span></td>
+            </tr>
+            <tr>
+              <td>#1047</td>
+              <td>Petit Marie</td>
+              <td>02/07/2025</td>
+              <td>34,99 €</td>
+              <td><span class="status-badge status-delivered">Livrée</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

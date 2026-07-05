@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion Commandes - StyleShop Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="../index.html" class="logo" style="font-size:1.15rem">Style<span>Shop</span> <span style="font-size:0.7rem;color:var(--gray-400);font-weight:400">Admin</span></a>
+      <button class="menu-btn admin-menu-toggle">☰</button>
+      <nav class="nav">
+        <span style="font-size:0.85rem;color:var(--gray-500)">admin@styleshop.fr</span>
+        <a href="../connexion.html" style="font-size:0.85rem">Déconnexion</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="nav-label">Navigation</div>
+      <a href="dashboard.html">📊 Dashboard</a>
+      <a href="produits.html">📦 Produits</a>
+      <a href="commandes.html" class="active">📋 Commandes</a>
+      <a href="#">👥 Utilisateurs</a>
+      <div class="nav-label">Client</div>
+      <a href="../index.html">🏠 Voir le site</a>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-header">
+        <h1>Commandes</h1>
+        <select class="sort-select">
+          <option>Toutes</option>
+          <option>En attente</option>
+          <option>En préparation</option>
+          <option>Expédiée</option>
+          <option>Livrée</option>
+        </select>
+      </div>
+
+      <div class="card" style="padding:0;overflow:hidden">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>N°</th>
+              <th>Client</th>
+              <th>Date</th>
+              <th>Total</th>
+              <th>Articles</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#1050</td>
+              <td>Dupont Jean</td>
+              <td>05/07/2025</td>
+              <td>89,90 €</td>
+              <td>3</td>
+              <td>
+                <select class="input" style="width:auto;padding:4px 24px 4px 8px;height:32px;font-size:0.8rem">
+                  <option>En attente</option>
+                  <option selected>En préparation</option>
+                  <option>Expédiée</option>
+                  <option>Livrée</option>
+                  <option>Annulée</option>
+                </select>
+              </td>
+              <td>
+                <div class="admin-actions">
+                  <button class="btn btn-ghost btn-sm">👁</button>
+                  <button class="btn btn-ghost btn-sm" style="color:var(--red-500)">✕</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>#1049</td>
+              <td>Martin Sophie</td>
+              <td>04/07/2025</td>
+              <td>45,00 €</td>
+              <td>1</td>
+              <td>
+                <select class="input" style="width:auto;padding:4px 24px 4px 8px;height:32px;font-size:0.8rem">
+                  <option>En attente</option>
+                  <option>En préparation</option>
+                  <option selected>Expédiée</option>
+                  <option>Livrée</option>
+                  <option>Annulée</option>
+                </select>
+              </td>
+              <td>
+                <div class="admin-actions">
+                  <button class="btn btn-ghost btn-sm">👁</button>
+                  <button class="btn btn-ghost btn-sm" style="color:var(--red-500)">✕</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>#1048</td>
+              <td>Durand Pierre</td>
+              <td>03/07/2025</td>
+              <td>129,00 €</td>
+              <td>2</td>
+              <td>
+                <select class="input" style="width:auto;padding:4px 24px 4px 8px;height:32px;font-size:0.8rem">
+                  <option selected>En attente</option>
+                  <option>En préparation</option>
+                  <option>Expédiée</option>
+                  <option>Livrée</option>
+                  <option>Annulée</option>
+                </select>
+              </td>
+              <td>
+                <div class="admin-actions">
+                  <button class="btn btn-ghost btn-sm">👁</button>
+                  <button class="btn btn-ghost btn-sm" style="color:var(--red-500)">✕</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>#1047</td>
+              <td>Petit Marie</td>
+              <td>02/07/2025</td>
+              <td>34,99 €</td>
+              <td>1</td>
+              <td>
+                <select class="input" style="width:auto;padding:4px 24px 4px 8px;height:32px;font-size:0.8rem">
+                  <option>En attente</option>
+                  <option>En préparation</option>
+                  <option>Expédiée</option>
+                  <option selected>Livrée</option>
+                  <option>Annulée</option>
+                </select>
+              </td>
+              <td>
+                <div class="admin-actions">
+                  <button class="btn btn-ghost btn-sm">👁</button>
+                  <button class="btn btn-ghost btn-sm" style="color:var(--red-500)">✕</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>#1046</td>
+              <td>Leroy Thomas</td>
+              <td>01/07/2025</td>
+              <td>74,50 €</td>
+              <td>2</td>
+              <td>
+                <select class="input" style="width:auto;padding:4px 24px 4px 8px;height:32px;font-size:0.8rem">
+                  <option>En attente</option>
+                  <option>En préparation</option>
+                  <option>Expédiée</option>
+                  <option>Livrée</option>
+                  <option selected>Annulée</option>
+                </select>
+              </td>
+              <td>
+                <div class="admin-actions">
+                  <button class="btn btn-ghost btn-sm">👁</button>
+                  <button class="btn btn-ghost btn-sm" style="color:var(--red-500)">✕</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination" style="justify-content:flex-end;margin-top:20px">
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn">▶</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

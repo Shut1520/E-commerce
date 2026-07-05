@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalogue - StyleShop</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">Style<span>Shop</span></a>
+      <button class="menu-btn">☰</button>
+      <nav class="nav">
+        <a href="index.html">Accueil</a>
+        <a href="catalogue.html" class="active">Catalogue</a>
+        <a href="compte.html">Mon Compte</a>
+        <div class="nav-icons">
+          <a href="catalogue.html">🔍</a>
+          <a href="panier.html">🛒<span class="cart-badge">0</span></a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="catalogue-layout container">
+    <aside class="filter-section">
+      <h3>Filtres</h3>
+
+      <div class="filter-group">
+        <h4>Catégories</h4>
+        <label class="filter-option"><input type="checkbox" checked> Vêtements</label>
+        <label class="filter-option"><input type="checkbox"> Chaussures</label>
+        <label class="filter-option"><input type="checkbox"> Accessoires</label>
+      </div>
+
+      <div class="filter-group">
+        <h4>Prix</h4>
+        <div class="price-range">
+          <input type="range" min="0" max="200" value="100" class="input" style="height:auto;padding:0">
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--gray-500);margin-top:4px">
+          <span>0 €</span><span>200 €</span>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h4>Taille</h4>
+        <label class="filter-option"><input type="checkbox" checked> XS</label>
+        <label class="filter-option"><input type="checkbox" checked> S</label>
+        <label class="filter-option"><input type="checkbox" checked> M</label>
+        <label class="filter-option"><input type="checkbox"> L</label>
+        <label class="filter-option"><input type="checkbox"> XL</label>
+      </div>
+
+      <button class="btn btn-primary btn-block" style="margin-top:16px">Appliquer</button>
+    </aside>
+
+    <main>
+      <div class="catalogue-header">
+        <div>
+          <h1>Tous les produits</h1>
+          <p class="result-count">12 résultats</p>
+        </div>
+        <select class="sort-select">
+          <option>Pertinence</option>
+          <option>Prix croissant</option>
+          <option>Prix décroissant</option>
+          <option>Nouveautés</option>
+        </select>
+      </div>
+
+      <div class="product-grid">
+        <div class="product-card" onclick="location.href='produit.html?id=1'">
+          <div class="product-img">👕</div>
+          <div class="product-info">
+            <p class="category-tag">Vêtements</p>
+            <h3>T-Shirt Blanc Premium</h3>
+            <div class="rating">★★★★☆</div>
+            <p class="price">29,99 €</p>
+          </div>
+        </div>
+        <div class="product-card" onclick="location.href='produit.html?id=2'">
+          <div class="product-img">👖</div>
+          <div class="product-info">
+            <p class="category-tag">Vêtements</p>
+            <h3>Jean Bleu Slim</h3>
+            <div class="rating">★★★★★</div>
+            <p class="price">49,99 €</p>
+          </div>
+        </div>
+        <div class="product-card" onclick="location.href='produit.html?id=3'">
+          <div class="product-img">👟</div>
+          <div class="product-info">
+            <p class="category-tag">Chaussures</p>
+            <h3>Sneakers Classic White</h3>
+            <div class="rating">★★★★☆</div>
+            <p class="price">89,99 €</p>
+          </div>
+        </div>
+        <div class="product-card" onclick="location.href='produit.html?id=4'">
+          <div class="product-img">🧢</div>
+          <div class="product-info">
+            <p class="category-tag">Accessoires</p>
+            <h3>Casquette Street Noir</h3>
+            <div class="rating">★★★☆☆</div>
+            <p class="price">19,99 €</p>
+          </div>
+        </div>
+        <div class="product-card" onclick="location.href='produit.html?id=5'">
+          <div class="product-img">🧥</div>
+          <div class="product-info">
+            <p class="category-tag">Vêtements</p>
+            <h3>Veste en Jean</h3>
+            <div class="rating">★★★★☆</div>
+            <p class="price">79,99 €</p>
+          </div>
+        </div>
+        <div class="product-card" onclick="location.href='produit.html?id=6'">
+          <div class="product-img">👗</div>
+          <div class="product-info">
+            <p class="category-tag">Vêtements</p>
+            <h3>Robe Fleurie</h3>
+            <div class="rating">★★★★★</div>
+            <p class="price">44,99 €</p>
+          </div>
+        </div>
+        <div class="product-card" onclick="location.href='produit.html?id=7'">
+          <div class="product-img">👞</div>
+          <div class="product-info">
+            <p class="category-tag">Chaussures</p>
+            <h3>Mocassins Cuir</h3>
+            <div class="rating">★★★★☆</div>
+            <p class="price">99,99 €</p>
+          </div>
+        </div>
+        <<div class="product-card" onclick="location.href='produit.html?id=8'">
+          <div class="product-img">👜</div>
+          <div class="product-info">
+            <p class="category-tag">Accessoires</p>
+            <h3>Sac à Main</h3>
+            <div class="rating">★★★★☆</div>
+            <p class="price">59,99 €</p>
+          </div>
+        </div>
+        <div class="product-card" onclick="location.href='produit.html?id=9'">
+          <div class="product-img">🧣</div>
+          <div class="product-info">
+            <p class="category-tag">Accessoires</p>
+            <h3>Écharpe Cachemire</h3>
+            <div class="rating">★★★★★</div>
+            <p class="price">34,99 €</p>
+          </div>
+        </div>
+        <div class="product-card" onclick="location.href='produit.html?id=10'">
+          <div class="product-img">👚</div>
+          <div class="product-info">
+            <p class="category-tag">Vêtements</p>
+            <h3>Sweat à Capuche</h3>
+            <div class="rating">★★★★☆</div>
+            <p class="price">54,99 €</p>
+          </div>
+        </div>
+        <div class="product-card" onclick="location.href='produit.html?id=11'">
+          <div class="product-img">👠</div>
+          <div class="product-info">
+            <p class="category-tag">Chaussures</p>
+            <h3>Talon Noir</h3>
+            <div class="rating">★★★☆☆</div>
+            <p class="price">69,99 €</p>
+          </div>
+        </div>
+        <div class="product-card" onclick="location.href='produit.html?id=12'">
+          <div class="product-img">⌚</div>
+          <div class="product-info">
+            <p class="category-tag">Accessoires</p>
+            <h3>Montre Classique</h3>
+            <div class="rating">★★★★☆</div>
+            <p class="price">129,99 €</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pagination">
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn">▶</button>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" style="color:var(--white);font-size:1.25rem">Style<span style="color:var(--blue-300)">Shop</span></a>
+          <p>Votre destination mode préférée.</p>
+        </div>
+        <div>
+          <h4>Liens</h4>
+          <a href="catalogue.html">Catalogue</a>
+          <a href="compte.html">Mon Compte</a>
+          <a href="panier.html">Panier</a>
+        </div>
+        <div>
+          <h4>Aide</h4>
+          <a href="#">Contact</a>
+          <a href="#">Livraison</a>
+          <a href="#">Retours</a>
+        </div>
+        <div>
+          <h4>Légal</h4>
+          <a href="#">Mentions légales</a>
+          <a href="#">CGV</a>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2025 StyleShop. Tous droits réservés.</div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
