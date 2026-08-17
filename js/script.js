@@ -10,7 +10,9 @@ function escHtml(str) {
 
 // ─── API HELPERS ───
 async function api(url, options = {}) {
+  const token = localStorage.getItem('token');
   const headers = { 'Content-Type': 'application/json' };
+  if (token) headers['Authorization'] = `Bearer ${token}`;
 
   const res = await fetch(`${API_BASE}${url}`, { ...options, headers, credentials: 'same-origin' });
   const data = await res.json();
@@ -23,6 +25,7 @@ async function login(email, password) {
   const data = await api('/auth/login', {
     method: 'POST', body: JSON.stringify({ email, password })
   });
+  localStorage.setItem('token', data.token);
   localStorage.setItem('user', JSON.stringify(data.user));
   return data.user;
 }
@@ -31,12 +34,14 @@ async function register(nom, prenom, email, password) {
   const data = await api('/auth/register', {
     method: 'POST', body: JSON.stringify({ nom, prenom, email, password })
   });
+  localStorage.setItem('token', data.token);
   localStorage.setItem('user', JSON.stringify(data.user));
   return data.user;
 }
 
 function logout() {
   api('/auth/logout', { method: 'POST' }).catch(() => {});
+  localStorage.removeItem('token');
   localStorage.removeItem('user');
   window.location.href = '/connexion.html';
 }
@@ -47,7 +52,7 @@ function getUser() {
 }
 
 function isLoggedIn() {
-  return !!localStorage.getItem('user');
+  return !!localStorage.getItem('token');
 }
 
 // ─── CART ───
@@ -586,8 +591,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (document.querySelector('.checkout-layout')) loadCheckout();
   if (document.querySelector('.confirmation-page')) loadConfirmation();
   if (document.querySelector('.account-page')) loadAccount();
-  if (document.querySelector('.admin-table') && document.querySelector('.admin-main') && !document.title.includes('Commandes')) loadAdminProducts();
+  if (document.querySelector('.admin-table') && document.querySelector('.admin-main') && !document.title.includes('Commandes') && !document.title.includes('Utilisateurs')) loadAdminProducts();
   if (document.querySelector('.admin-table') && document.querySelector('.admin-main') && document.title.includes('Commandes')) loadAdminOrders();
+  if (document.querySelector('.admin-table') && document.querySelector('.admin-main') && document.title.includes('Utilisateurs')) loadAdminUsers();
 });
 
 // ─── CATALOGUE FILTERS & SORT ───
@@ -907,3 +913,62 @@ async function adminCancelOrder(id) {
     loadAdminOrders();
   } catch (err) { alert(err.message); }
 }
+
+// ─── ADMIN USERS ───
+let allUsers = [];
+
+async function loadAdminUsers() {
+  const tbody = document.querySelector('.admin-table tbody');
+  if (!tbody) return;
+
+  try {
+    allUsers = await api('/auth/users');
+    renderAdminUsers(allUsers);
+  } catch (e) {
+    console.error('Erreur chargement utilisateurs:', e);
+  }
+}
+
+function renderAdminUsers(users) {
+  const tbody = document.querySelector('.admin-table tbody');
+  if (!tbody) return;
+
+  if (users.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--color-muted-gray);padding:24px">Aucun utilisateur</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = users.map(u => {
+    const roleBadge = u.role === 'admin'
+      ? '<span class="status-badge status-pending">Admin</span>'
+      : '<span class="status-badge status-delivered">Client</span>';
+    return `
+      <tr>
+        <td><strong>${escHtml(u.nom)}</strong></td>
+        <td>${escHtml(u.prenom)}</td>
+        <td>${escHtml(u.email)}</td>
+        <td>${roleBadge}</td>
+        <td>${new Date(u.date_inscription).toLocaleDateString()}</td>
+      </tr>
+    `;
+  }).join('');
+
+  const count = document.getElementById('user-count');
+  if (count) count.textContent = `${users.length} utilisateur(s)`;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const userSearch = document.getElementById('user-search');
+  if (userSearch) {
+    userSearch.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      if (!q) { renderAdminUsers(allUsers); return; }
+      const filtered = allUsers.filter(u =>
+        u.nom.toLowerCase().includes(q) ||
+        u.prenom.toLowerCase().includes(q) ||
+        u.email.toLowerCase().includes(q)
+      );
+      renderAdminUsers(filtered);
+    });
+  }
+});

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion Utilisateurs - StyleShop Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="../index.html" class="logo" style="font-size:1.15rem">Style<span>.</span> <span style="font-size:var(--text-body-sm);color:var(--color-muted-gray);font-weight:var(--font-weight-regular)">Admin</span></a>
+      <button class="menu-btn admin-menu-toggle"><i data-lucide="menu"></i></button>
+      <nav class="nav">
+        <span style="font-size:var(--text-body);color:var(--color-muted-gray)">admin@styleshop.fr</span>
+        <a href="../connexion.html" style="font-size:var(--text-body)">Déconnexion</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="nav-label">Navigation</div>
+      <a href="dashboard.html"><i data-lucide="bar-chart-2"></i> Dashboard</a>
+      <a href="produits.html"><i data-lucide="package"></i> Produits</a>
+      <a href="commandes.html"><i data-lucide="clipboard-list"></i> Commandes</a>
+      <a href="utilisateurs.html" class="active"><i data-lucide="users"></i> Utilisateurs</a>
+      <div class="nav-label">Client</div>
+      <a href="../index.html"><i data-lucide="home"></i> Voir le site</a>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-header">
+        <h1>Utilisateurs</h1>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+        <input type="text" class="input" placeholder="Rechercher un utilisateur..." id="user-search" style="max-width:320px">
+        <div class="result-count" id="user-count">Chargement...</div>
+      </div>
+
+      <div class="card" style="padding:0;overflow:hidden">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Prénom</th>
+              <th>Email</th>
+              <th>Rôle</th>
+              <th>Inscrit le</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="5" style="text-align:center;color:var(--color-muted-gray);padding:24px">Chargement...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

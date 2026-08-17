@@ -103,3 +103,22 @@ def logout():
     resp = make_response(jsonify({'message': 'Déconnexion réussie'}))
     resp.delete_cookie('access_token_cookie', httponly=True, samesite='Lax')
     return resp
+
+
+@auth_bp.route('/users', methods=['GET'])
+@jwt_required()
+def list_users():
+    user_id = int(get_jwt_identity())
+    user = User.query.get(user_id)
+    if not user or user.role != 'admin':
+        return jsonify({'error': 'Accès réservé aux administrateurs'}), 403
+
+    users = User.query.order_by(User.date_inscription.desc()).all()
+    return jsonify([{
+        'id': u.id,
+        'email': u.email,
+        'nom': u.nom,
+        'prenom': u.prenom,
+        'role': u.role,
+        'date_inscription': u.date_inscription.isoformat()
+    } for u in users])
