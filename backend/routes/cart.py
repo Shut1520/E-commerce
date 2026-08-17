@@ -22,27 +22,39 @@ def add_to_cart():
     if not data or not data.get('product_id'):
         return jsonify({'error': 'product_id requis'}), 400
 
-    product = Product.query.get(data['product_id'])
+    try:
+        product_id = int(data['product_id'])
+        quantite = int(data.get('quantite', 1))
+    except (ValueError, TypeError):
+        return jsonify({'error': 'product_id et quantite doivent être des entiers'}), 400
+
+    if quantite < 1 or quantite > 99:
+        return jsonify({'error': 'La quantité doit être entre 1 et 99'}), 400
+
+    product = Product.query.get(product_id)
     if not product:
         return jsonify({'error': 'Produit introuvable'}), 404
 
-    taille = data.get('taille', '')
-    couleur = data.get('couleur', '')
+    taille = str(data.get('taille', '')).strip()[:10]
+    couleur = str(data.get('couleur', '')).strip()[:50]
 
     existing = CartItem.query.filter_by(
         user_id=user_id,
-        product_id=data['product_id'],
+        product_id=product_id,
         taille=taille,
         couleur=couleur
     ).first()
 
     if existing:
-        existing.quantite += int(data.get('quantite', 1))
+        new_qty = existing.quantite + quantite
+        if new_qty > 99:
+            return jsonify({'error': 'Quantité maximale atteinte (99)'}), 400
+        existing.quantite = new_qty
     else:
         item = CartItem(
             user_id=user_id,
-            product_id=data['product_id'],
-            quantite=int(data.get('quantite', 1)),
+            product_id=product_id,
+            quantite=quantite,
             taille=taille,
             couleur=couleur
         )

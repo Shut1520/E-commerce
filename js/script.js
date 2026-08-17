@@ -1,12 +1,18 @@
 const API_BASE = '/api';
 
+// ─── HELPERS ───
+function escHtml(str) {
+  if (!str) return '';
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
 // ─── API HELPERS ───
 async function api(url, options = {}) {
-  const token = localStorage.getItem('token');
   const headers = { 'Content-Type': 'application/json' };
-  if (token) headers['Authorization'] = `Bearer ${token}`;
 
-  const res = await fetch(`${API_BASE}${url}`, { ...options, headers });
+  const res = await fetch(`${API_BASE}${url}`, { ...options, headers, credentials: 'same-origin' });
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || 'Erreur serveur');
   return data;
@@ -17,7 +23,6 @@ async function login(email, password) {
   const data = await api('/auth/login', {
     method: 'POST', body: JSON.stringify({ email, password })
   });
-  localStorage.setItem('token', data.token);
   localStorage.setItem('user', JSON.stringify(data.user));
   return data.user;
 }
@@ -26,13 +31,12 @@ async function register(nom, prenom, email, password) {
   const data = await api('/auth/register', {
     method: 'POST', body: JSON.stringify({ nom, prenom, email, password })
   });
-  localStorage.setItem('token', data.token);
   localStorage.setItem('user', JSON.stringify(data.user));
   return data.user;
 }
 
 function logout() {
-  localStorage.removeItem('token');
+  api('/auth/logout', { method: 'POST' }).catch(() => {});
   localStorage.removeItem('user');
   window.location.href = '/connexion.html';
 }
@@ -43,7 +47,7 @@ function getUser() {
 }
 
 function isLoggedIn() {
-  return !!localStorage.getItem('token');
+  return !!localStorage.getItem('user');
 }
 
 // ─── CART ───
@@ -111,10 +115,10 @@ function renderCart() {
 
   container.innerHTML = cartItems.map(item => `
     <div class="cart-item">
-      <div class="cart-item-img">${item.image_url ? `<img src="${item.image_url}" alt="${item.nom}">` : '📦'}</div>
+      <div class="cart-item-img">${item.image_url ? `<img src="${escHtml(item.image_url)}" alt="${escHtml(item.nom)}">` : '<i data-lucide="package"></i>'}</div>
       <div class="cart-item-info">
-        <h4>${item.nom}</h4>
-        <p class="variant">${[item.taille, item.couleur].filter(Boolean).join(' / ')}</p>
+        <h4>${escHtml(item.nom)}</h4>
+        <p class="variant">${escHtml([item.taille, item.couleur].filter(Boolean).join(' / '))}</p>
         <p class="cart-item-price">${item.prix.toFixed(2)} €</p>
         <div class="cart-item-actions">
           <button class="qty-btn" onclick="updateQty(${item.id}, -1)">−</button>
@@ -126,6 +130,8 @@ function renderCart() {
       <div style="font-weight:600;white-space:nowrap">${(item.prix * item.quantite).toFixed(2)} €</div>
     </div>
   `).join('');
+
+  if (typeof lucide !== 'undefined') lucide.createIcons();
 
   if (summary) {
     const subtotal = cartItems.reduce((s, i) => s + i.prix * i.quantite, 0);
@@ -145,20 +151,49 @@ async function loadCatalogue() {
 
   const urlParams = new URLSearchParams(window.location.search);
   const cat = urlParams.get('cat');
+  const categories = urlParams.get('categories');
   const search = urlParams.get('search');
   const sort = urlParams.get('sort');
   const prixMax = urlParams.get('prix_max');
+  const taille = urlParams.get('taille');
 
-  if (cat) {
+  const activeCats = categories ? categories.split(',') : (cat ? [cat] : []);
+
+  if (activeCats.length > 0) {
     document.querySelectorAll('.filter-option input').forEach(cb => cb.checked = false);
-    const labels = document.querySelectorAll('.filter-option');
-    labels.forEach(l => {
-      if (l.textContent.toLowerCase().includes(cat)) l.querySelector('input').checked = true;
+    document.querySelectorAll('.filter-option').forEach(l => {
+      const text = l.textContent.toLowerCase().trim();
+      if (activeCats.some(c => text.includes(c))) {
+        const cb = l.querySelector('input');
+        if (cb) cb.checked = true;
+      }
     });
+  }
+  if (taille) {
+    document.querySelectorAll('.filter-option').forEach(l => {
+      const text = l.textContent.trim();
+      if (text === taille) {
+        const cb = l.querySelector('input');
+        if (cb) cb.checked = true;
+      }
+    });
+  }
+  if (prixMax) {
+    const slider = document.querySelector('.price-range input[type="range"]');
+    if (slider) {
+      slider.value = prixMax;
+      const display = slider.closest('.filter-group')?.querySelector('.price-range-value');
+      if (display) display.textContent = `${prixMax} €`;
+    }
   }
   if (search) {
     const searchInput = document.querySelector('.catalogue-header .input, .sort-select')?.closest('.catalogue-header')?.querySelector('input');
     if (searchInput) searchInput.value = search;
+  }
+  if (sort) {
+    const sortMap = { 'prix_croissant': 'Prix croissant', 'prix_decroissant': 'Prix décroissant', 'nouveautes': 'Nouveautés' };
+    const sortSelect = document.querySelector('.sort-select');
+    if (sortSelect && sortMap[sort]) sortSelect.value = sortMap[sort];
   }
 
   try {
@@ -166,17 +201,19 @@ async function loadCatalogue() {
     const queryParts = [];
     if (search) queryParts.push(`search=${encodeURIComponent(search)}`);
     if (sort) queryParts.push(`sort=${sort}`);
-    if (cat) queryParts.push(`categorie=${cat}`);
+    if (categories) queryParts.push(`categories=${encodeURIComponent(categories)}`);
+    else if (cat) queryParts.push(`categorie=${cat}`);
+    if (taille) queryParts.push(`taille=${encodeURIComponent(taille)}`);
     if (prixMax) queryParts.push(`prix_max=${prixMax}`);
     if (queryParts.length) url += '?' + queryParts.join('&');
     const produits = await api(url);
 
     grid.innerHTML = produits.map(p => `
       <div class="product-card" onclick="location.href='/produit.html?id=${p.id}'">
-        <div class="product-img">${p.image_url ? `<img src="${p.image_url}" alt="${p.nom}">` : '📦'}</div>
+        <div class="product-img">${p.image_url ? `<img src="${escHtml(p.image_url)}" alt="${escHtml(p.nom)}">` : '<i data-lucide="package"></i>'}</div>
         <div class="product-info">
-          <p class="category-tag">${p.categorie}</p>
-          <h3>${p.nom}</h3>
+          <p class="category-tag">${escHtml(p.categorie)}</p>
+          <h3>${escHtml(p.nom)}</h3>
           <p class="price">${p.prix.toFixed(2)} €</p>
         </div>
       </div>
@@ -184,9 +221,54 @@ async function loadCatalogue() {
 
     const count = document.querySelector('.result-count');
     if (count) count.textContent = `${produits.length} résultats`;
+
+    renderActiveFilters();
+    grid.style.opacity = '1';
+    if (typeof lucide !== 'undefined') lucide.createIcons();
   } catch (e) {
     console.error('Erreur chargement catalogue:', e);
   }
+}
+
+function renderActiveFilters() {
+  const container = document.querySelector('.active-filters');
+  if (!container) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const chips = [];
+
+  const categories = params.get('categories');
+  const cat = params.get('cat');
+  if (categories) {
+    categories.split(',').forEach(c => {
+      const label = c.charAt(0).toUpperCase() + c.slice(1);
+      chips.push({ label, param: 'categories', value: c });
+    });
+  } else if (cat) {
+    const label = cat.charAt(0).toUpperCase() + cat.slice(1);
+    chips.push({ label, param: 'cat', value: cat });
+  }
+
+  const taille = params.get('taille');
+  if (taille) chips.push({ label: `Taille ${taille}`, param: 'taille', value: taille });
+
+  const prixMax = params.get('prix_max');
+  if (prixMax) chips.push({ label: `Prix ≤ ${prixMax} €`, param: 'prix_max', value: prixMax });
+
+  const search = params.get('search');
+  if (search) chips.push({ label: `"${search}"`, param: 'search', value: search });
+
+  container.innerHTML = chips.map(c => {
+    const url = new URL(window.location.href);
+    if (c.param === 'categories') {
+      const cats = (url.searchParams.get('categories') || '').split(',').filter(v => v !== c.value);
+      if (cats.length > 0) url.searchParams.set('categories', cats.join(','));
+      else url.searchParams.delete('categories');
+    } else {
+      url.searchParams.delete(c.param);
+    }
+    return `<span class="active-filter-chip">${escHtml(c.label)}<button onclick="window.location.href='${url.pathname}${url.search}'">&times;</button></span>`;
+  }).join('');
 }
 
 async function loadProduct() {
@@ -206,7 +288,7 @@ async function loadProduct() {
     }
 
     const img = document.querySelector('.product-gallery .main-img');
-    if (img) img.innerHTML = p.image_url ? `<img src="${p.image_url}" alt="${p.nom}">` : '📦';
+    if (img) img.innerHTML = p.image_url ? `<img src="${escHtml(p.image_url)}" alt="${escHtml(p.nom)}">` : '<i data-lucide="package"></i>';
 
     document.querySelector('.product-info-detail h1').textContent = p.nom;
     document.querySelector('.price-large').textContent = `${p.prix.toFixed(2)} €`;
@@ -223,6 +305,7 @@ async function loadProduct() {
         window.location.href = '/panier.html';
       };
     }
+    if (typeof lucide !== 'undefined') lucide.createIcons();
   } catch (e) {
     console.error('Erreur chargement produit:', e);
   }
@@ -235,7 +318,18 @@ function getSelectedTaille() {
 
 function getSelectedCouleur() {
   const active = document.querySelector('.color-swatch.active');
-  return active ? active.style.backgroundColor : '';
+  if (!active) return '';
+  const colorMap = {
+    'rgb(255, 255, 255)': 'Blanc',
+    'rgb(0, 0, 0)': 'Noir',
+    'rgb(37, 99, 235)': 'Bleu',
+    'rgb(239, 68, 68)': 'Rouge',
+    'rgb(255, 255, 255)': 'Blanc',
+    'rgb(16, 185, 129)': 'Vert',
+    'rgb(245, 158, 11)': 'Doré',
+    'rgb(139, 92, 246)': 'Violet',
+  };
+  return colorMap[active.style.backgroundColor] || active.style.backgroundColor;
 }
 
 function getSelectedQty() {
@@ -250,6 +344,10 @@ async function loadOrders() {
 
   try {
     const orders = await api('/commandes');
+    if (orders.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--color-muted-gray);padding:24px">Aucune commande</td></tr>';
+      return;
+    }
     tbody.innerHTML = orders.map(o => {
       const statusClass = o.statut === 'livree' ? 'status-delivered'
         : o.statut === 'annulee' ? 'status-cancelled'
@@ -285,10 +383,10 @@ async function loadCheckout() {
 
   const itemsHtml = items.map(item => `
     <div class="order-item">
-      <div class="order-item-img">${item.image_url ? `<img src="${item.image_url}" alt="${item.nom}">` : '📦'}</div>
+      <div class="order-item-img">${item.image_url ? `<img src="${escHtml(item.image_url)}" alt="${escHtml(item.nom)}">` : '<i data-lucide="package"></i>'}</div>
       <div class="order-item-info">
-        <h4>${item.nom}</h4>
-        <p>${[item.taille, item.couleur].filter(Boolean).join(' / ')} × ${item.quantite}</p>
+        <h4>${escHtml(item.nom)}</h4>
+        <p>${escHtml([item.taille, item.couleur].filter(Boolean).join(' / '))} × ${item.quantite}</p>
       </div>
       <div class="order-item-price">${(item.prix * item.quantite).toFixed(2)} €</div>
     </div>
@@ -310,6 +408,7 @@ async function loadCheckout() {
   `;
 
   container.innerHTML = summaryHtml;
+  if (typeof lucide !== 'undefined') lucide.createIcons();
 }
 
 // ─── CONFIRMATION (show real order ID) ───
@@ -332,6 +431,11 @@ async function loadAccount() {
     const emailEl = document.querySelector('.info-card p:last-of-type');
     if (nameEl) nameEl.textContent = `${user.prenom} ${user.nom}`;
     if (emailEl) emailEl.textContent = user.email;
+
+    if (user.role === 'admin') {
+      const dashLink = document.getElementById('dashboard-link');
+      if (dashLink) dashLink.href = '/admin/produits.html';
+    }
 
     document.querySelector('.account-sidebar nav a.active')?.classList.remove('active');
     document.querySelector('.account-sidebar nav a')?.classList.add('active');
@@ -388,7 +492,7 @@ async function loadAdminStats() {
         return `
           <tr>
             <td>#${o.id}</td>
-            <td>${o.utilisateur ? `${o.utilisateur.nom} ${o.utilisateur.prenom}` : ''}</td>
+            <td>${o.utilisateur ? `${escHtml(o.utilisateur.nom)} ${escHtml(o.utilisateur.prenom)}` : ''}</td>
             <td>${new Date(o.date_creation).toLocaleDateString()}</td>
             <td>${o.total.toFixed(2)} €</td>
             <td><span class="status-badge ${statusClass}">${statusLabel}</span></td>
@@ -505,13 +609,48 @@ document.addEventListener('click', (e) => {
     const checked = Array.from(document.querySelectorAll('.filter-group input[type="checkbox"]:checked'))
       .map(cb => cb.parentElement.textContent.trim().toLowerCase())
       .filter(t => ['vêtements', 'chaussures', 'accessoires'].includes(t));
+    const checkedTailles = Array.from(document.querySelectorAll('.filter-group input[type="checkbox"]:checked'))
+      .map(cb => cb.parentElement.textContent.trim().trim())
+      .filter(t => ['XS', 'S', 'M', 'L', 'XL'].includes(t));
     const prixMax = document.querySelector('.price-range input')?.value || 200;
     const url = new URL('/catalogue.html', window.location.origin);
-    if (checked.length === 1) url.searchParams.set('cat', checked[0]);
+    if (checked.length > 0) url.searchParams.set('categories', checked.join(','));
+    if (checkedTailles.length > 0) url.searchParams.set('taille', checkedTailles[0]);
     if (parseInt(prixMax) < 200) url.searchParams.set('prix_max', prixMax);
     const search = new URLSearchParams(window.location.search).get('search');
     if (search) url.searchParams.set('search', search);
+    const sort = new URLSearchParams(window.location.search).get('sort');
+    if (sort) url.searchParams.set('sort', sort);
     window.location.href = url.toString();
+  }
+});
+
+// ─── COUPON (placeholder) ───
+document.addEventListener('click', (e) => {
+  const couponBtn = e.target.closest('.coupon .btn');
+  if (couponBtn) {
+    const input = couponBtn.previousElementSibling;
+    const code = input?.value?.trim();
+    if (!code) { alert('Veuillez entrer un code promo'); return; }
+    alert('Code promo non disponible pour le moment');
+    input.value = '';
+  }
+});
+
+// ─── PRICE SLIDER LIVE VALUE ───
+document.addEventListener('input', (e) => {
+  const slider = e.target.closest('.price-range input[type="range"]');
+  if (slider) {
+    const display = slider.closest('.filter-group')?.querySelector('.price-range-value');
+    if (display) display.textContent = `${slider.value} €`;
+  }
+});
+
+// ─── RESET FILTERS ───
+document.addEventListener('click', (e) => {
+  const resetBtn = e.target.closest('.reset-filters');
+  if (resetBtn) {
+    window.location.href = '/catalogue.html';
   }
 });
 
@@ -618,11 +757,11 @@ async function loadAdminProducts() {
     const produits = await api('/produits');
     tbody.innerHTML = produits.map(p => `
       <tr>
-        <td><img src="${p.image_url || ''}" alt="${p.nom}" style="width:40px;height:40px;border-radius:8px;object-fit:cover;background:var(--color-canvas-mist)"></td>
-        <td><strong>${p.nom}</strong></td>
+        <td><img src="${escHtml(p.image_url || '')}" alt="${escHtml(p.nom)}" style="width:40px;height:40px;border-radius:8px;object-fit:cover;background:var(--color-canvas-mist)"></td>
+        <td><strong>${escHtml(p.nom)}</strong></td>
         <td>${p.prix.toFixed(2)} €</td>
         <td>${p.stock}</td>
-        <td>${p.categorie}</td>
+        <td>${escHtml(p.categorie)}</td>
         <td>
           <div class="admin-actions">
             <button class="btn btn-ghost btn-sm" onclick="adminEditProduct(${p.id})"><i data-lucide="pencil"></i></button>
@@ -710,7 +849,7 @@ async function loadAdminOrders() {
         : o.statut === 'preparation' ? 'En préparation'
         : o.statut === 'expediee' ? 'Expédiée'
         : o.statut === 'livree' ? 'Livrée' : 'Annulée';
-      const clientName = o.utilisateur ? `${o.utilisateur.prenom} ${o.utilisateur.nom}` : '—';
+      const clientName = o.utilisateur ? escHtml(`${o.utilisateur.prenom} ${o.utilisateur.nom}`) : '—';
       const itemCount = o.articles ? o.articles.length : 0;
       return `
         <tr>
@@ -746,8 +885,8 @@ async function loadAdminOrders() {
 async function adminViewOrder(id) {
   try {
     const o = await api(`/commandes/${id}`);
-    const client = o.utilisateur ? `${o.utilisateur.prenom} ${o.utilisateur.nom}` : '—';
-    const items = o.articles.map(a => `  - ${a.nom} × ${a.quantite} : ${a.total.toFixed(2)} €`).join('\n');
+    const client = o.utilisateur ? `${escHtml(o.utilisateur.prenom)} ${escHtml(o.utilisateur.nom)}` : '—';
+    const items = o.articles.map(a => `  - ${escHtml(a.nom)} × ${a.quantite} : ${a.total.toFixed(2)} €`).join('\n');
     alert(
       `Commande #${o.id}\n` +
       `Client: ${client}\n` +

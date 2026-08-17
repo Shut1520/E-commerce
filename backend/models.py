@@ -43,9 +43,12 @@ class Product(db.Model):
     stock = db.Column(db.Integer, default=0)
     categorie = db.Column(db.String(50), nullable=False)
     image_url = db.Column(db.String(200), nullable=True)
+    tailles = db.Column(db.Text, nullable=True)
     date_creation = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
 
     def to_dict(self):
+        import json
+        taille_list = json.loads(self.tailles) if self.tailles else []
         return {
             'id': self.id,
             'nom': self.nom,
@@ -54,6 +57,7 @@ class Product(db.Model):
             'stock': self.stock,
             'categorie': self.categorie,
             'image_url': self.image_url,
+            'tailles': taille_list,
             'date_creation': self.date_creation.isoformat()
         }
 

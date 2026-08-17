@@ -10,7 +10,7 @@
 <body>
   <header class="header">
     <div class="container">
-      <a href="index.html" class="logo">Style<span>Shop</span></a>
+      <a href="index.html" class="logo">Style<span>.Shop</span></a>
       <button class="menu-btn"><i data-lucide="menu"></i></button>
       <nav class="nav">
         <a href="index.html">Accueil</a>
@@ -38,10 +38,10 @@
       <div class="filter-group">
         <h4>Prix</h4>
         <div class="price-range">
-          <input type="range" min="0" max="200" value="100" class="input" style="height:auto;padding:0">
+          <input type="range" min="0" max="200" value="200" class="input" style="height:auto;padding:0">
         </div>
         <div style="display:flex;justify-content:space-between;font-size:var(--text-body-sm);color:var(--color-muted-gray);margin-top:var(--spacing-4)">
-          <span>0 €</span><span>200 €</span>
+          <span>0 €</span><span class="price-range-value">200 €</span>
         </div>
       </div>
 
@@ -54,7 +54,10 @@
         <label class="filter-option"><input type="checkbox"> XL</label>
       </div>
 
-      <button class="btn btn-primary btn-block" style="margin-top:16px">Appliquer</button>
+      <div style="display:flex;gap:8px;margin-top:16px">
+        <button class="btn btn-primary" style="flex:1">Appliquer</button>
+        <button class="btn btn-ghost reset-filters">Réinitialiser</button>
+      </div>
     </aside>
 
     <main>
@@ -71,13 +74,16 @@
         </select>
       </div>
 
-      <div class="product-grid">
+      <div class="active-filters"></div>
+
+      <noscript><style>.product-grid { opacity: 1 !important; }</style></noscript>
+      <div class="product-grid" style="opacity:0">
         <div class="product-card" onclick="location.href='produit.html?id=1'">
           <div class="product-img"><img src="img/t-shirt_blanc.jpg" alt="T-Shirt Blanc Premium"></div>
           <div class="product-info">
             <p class="category-tag">Vêtements</p>
             <h3>T-Shirt Blanc Premium</h3>
-            <div class="rating">★★★★☆</div>
+            <div class="rating"><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star"></i></div>
             <p class="price">29,99 €</p>
           </div>
         </div>
@@ -86,7 +92,7 @@
           <div class="product-info">
             <p class="category-tag">Vêtements</p>
             <h3>Jean Bleu Slim</h3>
-            <div class="rating">★★★★★</div>
+            <div class="rating"><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i></div>
             <p class="price">49,99 €</p>
           </div>
         </div>
@@ -95,7 +101,7 @@
           <div class="product-info">
             <p class="category-tag">Chaussures</p>
             <h3>Sneakers Classic White</h3>
-            <div class="rating">★★★★☆</div>
+            <div class="rating"><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star"></i></div>
             <p class="price">89,99 €</p>
           </div>
         </div>
@@ -104,7 +110,7 @@
           <div class="product-info">
             <p class="category-tag">Accessoires</p>
             <h3>Casquette Street Noir</h3>
-            <div class="rating">★★★☆☆</div>
+            <div class="rating"><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
             <p class="price">19,99 €</p>
           </div>
         </div>
@@ -113,7 +119,7 @@
           <div class="product-info">
             <p class="category-tag">Vêtements</p>
             <h3>Veste en Jean</h3>
-            <div class="rating">★★★★☆</div>
+            <div class="rating"><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star"></i></div>
             <p class="price">79,99 €</p>
           </div>
         </div>
@@ -122,7 +128,7 @@
           <div class="product-info">
             <p class="category-tag">Vêtements</p>
             <h3>Robe Fleurie</h3>
-            <div class="rating">★★★★★</div>
+            <div class="rating"><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i></div>
             <p class="price">44,99 €</p>
           </div>
         </div>
@@ -131,7 +137,7 @@
           <div class="product-info">
             <p class="category-tag">Chaussures</p>
             <h3>Mocassins Cuir</h3>
-            <div class="rating">★★★★☆</div>
+            <div class="rating"><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star"></i></div>
             <p class="price">99,99 €</p>
           </div>
         </div>
@@ -140,7 +146,7 @@
           <div class="product-info">
             <p class="category-tag">Accessoires</p>
             <h3>Sac à Main</h3>
-            <div class="rating">★★★★☆</div>
+            <div class="rating"><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star"></i></div>
             <p class="price">59,99 €</p>
           </div>
         </div>
@@ -149,7 +155,7 @@
           <div class="product-info">
             <p class="category-tag">Accessoires</p>
             <h3>Écharpe Cachemire</h3>
-            <div class="rating">★★★★★</div>
+            <div class="rating"><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i></div>
             <p class="price">34,99 €</p>
           </div>
         </div>
@@ -158,7 +164,7 @@
           <div class="product-info">
             <p class="category-tag">Vêtements</p>
             <h3>Sweat à Capuche</h3>
-            <div class="rating">★★★★☆</div>
+            <div class="rating"><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star"></i></div>
             <p class="price">54,99 €</p>
           </div>
         </div>
@@ -167,7 +173,7 @@
           <div class="product-info">
             <p class="category-tag">Chaussures</p>
             <h3>Talon Noir</h3>
-            <div class="rating">★★★☆☆</div>
+            <div class="rating"><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
             <p class="price">69,99 €</p>
           </div>
         </div>
@@ -176,18 +182,12 @@
           <div class="product-info">
             <p class="category-tag">Accessoires</p>
             <h3>Montre Classique</h3>
-            <div class="rating">★★★★☆</div>
+            <div class="rating"><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star"></i></div>
             <p class="price">129,99 €</p>
           </div>
         </div>
       </div>
 
-      <div class="pagination">
-        <button class="page-btn active">1</button>
-        <button class="page-btn">2</button>
-        <button class="page-btn">3</button>
-        <button class="page-btn">▶</button>
-      </div>
     </main>
   </div>
 
@@ -195,7 +195,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="index.html" class="logo" style="color:var(--color-pure-white);font-size:1.25rem">Style<span style="color:var(--color-violet-wash)">.</span></a>
+          <a href="index.html" class="logo" style="color:var(--color-pure-white);font-size:1.25rem">Style<span style="color:var(--color-violet-wash)">.Shop</span></a>
           <p>Votre destination mode préférée.</p>
         </div>
         <div>
@@ -216,7 +216,7 @@
           <a href="#">CGV</a>
         </div>
       </div>
-      <div class="footer-bottom">© 2025 StyleShop. Tous droits réservés.</div>
+      <div class="footer-bottom">© 2026 StyleShop. Tous droits réservés.</div>
     </div>
   </footer>
 

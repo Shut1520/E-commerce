@@ -537,10 +537,19 @@ select.input {
 
 .product-info .old-price { font-size: var(--text-body-sm); color: var(--color-cool-stone); text-decoration: line-through; margin-left: var(--spacing-8); font-weight: var(--font-weight-regular); }
 
-.rating { color: var(--color-ink-black); font-size: var(--text-body-sm); margin-top: var(--spacing-4); letter-spacing: -0.017em; }
+.rating { color: var(--color-ink-black); font-size: var(--text-body-sm); margin-top: var(--spacing-4); letter-spacing: -0.017em; display: flex; align-items: center; gap: 1px; }
+.rating i { width: 14px; height: 14px; }
+.rating i[fill="currentColor"] { color: var(--color-ink-black); }
+.rating i:not([fill]) { color: var(--color-faint-border); }
+.card-rating { display: flex; align-items: center; gap: 4px; margin-top: var(--spacing-4); font-size: var(--text-body-sm); color: var(--color-muted-gray); }
+.card-rating i { width: 14px; height: 14px; }
+.card-rating i[fill="currentColor"] { color: var(--color-ink-black); }
+.card-rating i:not([fill]) { color: var(--color-faint-border); }
 
 /* ─── CATALOGUE PAGE ─── */
 .catalogue-layout { display: grid; grid-template-columns: 260px 1fr; gap: var(--spacing-32); padding: var(--spacing-32) 0; align-items: start; }
+
+.product-grid { transition: opacity 0.2s ease; }
 
 .filter-section {
   background: var(--surface-surface);
@@ -568,6 +577,24 @@ select.input {
 .catalogue-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--spacing-24); }
 .catalogue-header h1 { font-size: 20px; font-weight: var(--font-weight-semibold); letter-spacing: -0.05em; }
 .catalogue-header .result-count { font-size: var(--text-body); color: var(--color-muted-gray); letter-spacing: -0.014em; }
+
+.active-filters { display: flex; flex-wrap: wrap; gap: var(--spacing-8); margin-bottom: var(--spacing-16); min-height: 0; }
+.active-filters:empty { display: none; margin-bottom: 0; }
+.active-filter-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: var(--radius-chips);
+  background: var(--color-canvas-mist); border: 1px solid var(--color-faint-border);
+  font-size: var(--text-body-sm); color: var(--color-ink-black);
+  letter-spacing: -0.014em; cursor: default;
+}
+.active-filter-chip button {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; border-radius: 50%; border: none;
+  background: var(--color-faint-border); color: var(--color-muted-gray);
+  font-size: 12px; line-height: 1; cursor: pointer; padding: 0;
+  transition: background 0.15s;
+}
+.active-filter-chip button:hover { background: var(--color-ink-black); color: var(--color-pure-white); }
 
 .sort-select {
   padding: var(--spacing-8) var(--spacing-16);
