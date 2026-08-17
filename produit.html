@@ -5,19 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>T-Shirt Blanc Premium - StyleShop</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body>
   <header class="header">
     <div class="container">
       <a href="index.html" class="logo">Style<span>Shop</span></a>
-      <button class="menu-btn">☰</button>
+      <button class="menu-btn"><i data-lucide="menu"></i></button>
       <nav class="nav">
         <a href="index.html">Accueil</a>
         <a href="catalogue.html">Catalogue</a>
         <a href="compte.html">Mon Compte</a>
         <div class="nav-icons">
-          <a href="catalogue.html">🔍</a>
-          <a href="panier.html">🛒<span class="cart-badge">0</span></a>
+          <a href="catalogue.html"><i data-lucide="search"></i></a>
+          <a href="panier.html"><i data-lucide="shopping-bag"></i><span class="cart-badge">0</span></a>
         </div>
       </nav>
     </div>
@@ -36,11 +37,11 @@
 
     <div class="product-detail-layout">
       <div class="product-gallery">
-        <div class="main-img">👕</div>
+        <div class="main-img"></div>
         <div class="thumbnails">
-          <div class="thumb active">👕</div>
-          <div class="thumb">👚</div>
-          <div class="thumb">🔄</div>
+          <div class="thumb active"><img src="img/t-shirt_blanc.jpg" alt="T-Shirt"></div>
+          <div class="thumb"><img src="img/t-shirt_blanc.jpg" alt="T-Shirt vue 2"></div>
+          <div class="thumb"><img src="img/t-shirt_blanc.jpg" alt="T-Shirt vue 3"></div>
         </div>
       </div>
 
@@ -88,14 +89,14 @@
         </div>
 
         <div class="product-actions">
-          <button class="btn btn-primary btn-lg" onclick="addToCart('T-Shirt Blanc Premium', 29.99, 'Blanc / S', '👕')" style="flex:1">Ajouter au panier</button>
-          <button class="btn btn-secondary btn-lg" onclick="addToCart('T-Shirt Blanc Premium', 29.99, 'Blanc / S', '👕')">Acheter maintenant</button>
+          <button class="btn btn-primary btn-lg" style="flex:1">Ajouter au panier</button>
+          <button class="btn btn-secondary btn-lg">Acheter maintenant</button>
         </div>
 
-        <div style="font-size:0.8rem;color:var(--gray-500);border-top:1px solid var(--gray-200);padding-top:16px">
-          <p>✓ Livraison gratuite dès 50 €</p>
-          <p>✓ Retours sous 30 jours</p>
-          <p>✓ Paiement sécurisé</p>
+        <div style="font-size:var(--text-body-sm);color:var(--color-muted-gray);border-top:1px solid var(--color-faint-border);padding-top:var(--spacing-16)">
+          <p><i data-lucide="check"></i> Livraison gratuite dès 50 €</p>
+          <p><i data-lucide="check"></i> Retours sous 30 jours</p>
+          <p><i data-lucide="check"></i> Paiement sécurisé</p>
         </div>
       </div>
     </div>
@@ -105,7 +106,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="index.html" class="logo" style="color:var(--white);font-size:1.25rem">Style<span style="color:var(--blue-300)">Shop</span></a>
+          <a href="index.html" class="logo" style="color:var(--color-pure-white);font-size:1.25rem">Style<span style="color:var(--color-violet-wash)">.</span></a>
           <p>Votre destination mode préférée.</p>
         </div>
         <div>

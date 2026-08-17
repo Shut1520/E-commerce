@@ -111,7 +111,7 @@ function renderCart() {
 
   container.innerHTML = cartItems.map(item => `
     <div class="cart-item">
-      <div class="cart-item-img">${item.image_url || '📦'}</div>
+      <div class="cart-item-img">${item.image_url ? `<img src="${item.image_url}" alt="${item.nom}">` : '📦'}</div>
       <div class="cart-item-info">
         <h4>${item.nom}</h4>
         <p class="variant">${[item.taille, item.couleur].filter(Boolean).join(' / ')}</p>
@@ -143,8 +143,12 @@ async function loadCatalogue() {
   const grid = document.querySelector('.product-grid');
   if (!grid) return;
 
-  const params = new URLSearchParams(window.location.search);
-  const cat = params.get('cat');
+  const urlParams = new URLSearchParams(window.location.search);
+  const cat = urlParams.get('cat');
+  const search = urlParams.get('search');
+  const sort = urlParams.get('sort');
+  const prixMax = urlParams.get('prix_max');
+
   if (cat) {
     document.querySelectorAll('.filter-option input').forEach(cb => cb.checked = false);
     const labels = document.querySelectorAll('.filter-option');
@@ -152,18 +156,24 @@ async function loadCatalogue() {
       if (l.textContent.toLowerCase().includes(cat)) l.querySelector('input').checked = true;
     });
   }
+  if (search) {
+    const searchInput = document.querySelector('.catalogue-header .input, .sort-select')?.closest('.catalogue-header')?.querySelector('input');
+    if (searchInput) searchInput.value = search;
+  }
 
   try {
     let url = '/produits';
-    const search = params.get('search');
-    const sort = params.get('sort');
-    if (search) url += `?search=${search}`;
-    if (sort) url += `${search ? '&' : '?'}sort=${sort}`;
+    const queryParts = [];
+    if (search) queryParts.push(`search=${encodeURIComponent(search)}`);
+    if (sort) queryParts.push(`sort=${sort}`);
+    if (cat) queryParts.push(`categorie=${cat}`);
+    if (prixMax) queryParts.push(`prix_max=${prixMax}`);
+    if (queryParts.length) url += '?' + queryParts.join('&');
     const produits = await api(url);
 
     grid.innerHTML = produits.map(p => `
       <div class="product-card" onclick="location.href='/produit.html?id=${p.id}'">
-        <div class="product-img">${p.image_url || '📦'}</div>
+        <div class="product-img">${p.image_url ? `<img src="${p.image_url}" alt="${p.nom}">` : '📦'}</div>
         <div class="product-info">
           <p class="category-tag">${p.categorie}</p>
           <h3>${p.nom}</h3>
@@ -196,7 +206,7 @@ async function loadProduct() {
     }
 
     const img = document.querySelector('.product-gallery .main-img');
-    if (img) img.textContent = p.image_url || '📦';
+    if (img) img.innerHTML = p.image_url ? `<img src="${p.image_url}" alt="${p.nom}">` : '📦';
 
     document.querySelector('.product-info-detail h1').textContent = p.nom;
     document.querySelector('.price-large').textContent = `${p.prix.toFixed(2)} €`;
@@ -257,6 +267,97 @@ async function loadOrders() {
           <td><span class="status-badge ${statusClass}">${statusLabel}</span></td>
         </tr>
       `;
+    }).join('');
+  } catch (e) {
+    console.error('Erreur chargement commandes:', e);
+  }
+}
+
+// ─── CHECKOUT (load real cart) ───
+async function loadCheckout() {
+  if (!isLoggedIn()) { window.location.href = '/connexion.html'; return; }
+
+  const items = await api('/panier').catch(() => []);
+  if (items.length === 0) { window.location.href = '/panier.html'; return; }
+
+  const container = document.querySelector('.order-summary-card');
+  if (!container) return;
+
+  const itemsHtml = items.map(item => `
+    <div class="order-item">
+      <div class="order-item-img">${item.image_url ? `<img src="${item.image_url}" alt="${item.nom}">` : '📦'}</div>
+      <div class="order-item-info">
+        <h4>${item.nom}</h4>
+        <p>${[item.taille, item.couleur].filter(Boolean).join(' / ')} × ${item.quantite}</p>
+      </div>
+      <div class="order-item-price">${(item.prix * item.quantite).toFixed(2)} €</div>
+    </div>
+  `).join('');
+
+  const subtotal = items.reduce((s, i) => s + i.prix * i.quantite, 0);
+  const shipping = subtotal >= 50 ? 0 : 4.90;
+  const total = subtotal + shipping;
+
+  const summaryHtml = `
+    <h2 style="font-size:1rem;margin-bottom:16px">Récapitulatif</h2>
+    ${itemsHtml}
+    <div style="border-top:1px solid var(--color-faint-border);padding-top:var(--spacing-16);margin-top:var(--spacing-16)">
+      <div class="summary-row"><span>Sous-total</span><span>${subtotal.toFixed(2)} €</span></div>
+      <div class="summary-row"><span>Livraison</span><span>${shipping === 0 ? 'Gratuite' : shipping.toFixed(2) + ' €'}</span></div>
+      <div class="summary-row total"><span>Total</span><span>${total.toFixed(2)} €</span></div>
+    </div>
+    <button class="btn btn-primary btn-block btn-lg" style="margin-top:20px">Payer ${total.toFixed(2)} €</button>
+  `;
+
+  container.innerHTML = summaryHtml;
+}
+
+// ─── CONFIRMATION (show real order ID) ───
+function loadConfirmation() {
+  const orderId = localStorage.getItem('lastOrderId');
+  const el = document.getElementById('order-number');
+  if (el && orderId) {
+    el.textContent = `#${orderId}`;
+    localStorage.removeItem('lastOrderId');
+  }
+}
+
+// ─── ACCOUNT ───
+async function loadAccount() {
+  if (!isLoggedIn()) { window.location.href = '/connexion.html'; return; }
+
+  try {
+    const user = await api('/auth/me');
+    const nameEl = document.querySelector('.info-card h3');
+    const emailEl = document.querySelector('.info-card p:last-of-type');
+    if (nameEl) nameEl.textContent = `${user.prenom} ${user.nom}`;
+    if (emailEl) emailEl.textContent = user.email;
+
+    document.querySelector('.account-sidebar nav a.active')?.classList.remove('active');
+    document.querySelector('.account-sidebar nav a')?.classList.add('active');
+  } catch { window.location.href = '/connexion.html'; return; }
+
+  try {
+    const orders = await api('/commandes');
+    const tbody = document.querySelector('.order-history tbody');
+    if (!tbody) return;
+    if (orders.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--color-muted-gray);padding:24px">Aucune commande</td></tr>';
+      return;
+    }
+    tbody.innerHTML = orders.map(o => {
+      const statusClass = o.statut === 'livree' ? 'status-delivered'
+        : o.statut === 'annulee' ? 'status-cancelled' : 'status-pending';
+      const statusLabel = o.statut === 'en_attente' ? 'En attente'
+        : o.statut === 'preparation' ? 'En préparation'
+        : o.statut === 'expediee' ? 'Expédiée'
+        : o.statut === 'livree' ? 'Livrée' : 'Annulée';
+      return `<tr>
+        <td>#${o.id}</td>
+        <td>${new Date(o.date_creation).toLocaleDateString()}</td>
+        <td>${o.total.toFixed(2)} €</td>
+        <td><span class="status-badge ${statusClass}">${statusLabel}</span></td>
+      </tr>`;
     }).join('');
   } catch (e) {
     console.error('Erreur chargement commandes:', e);
@@ -335,6 +436,7 @@ async function handleRegister(e) {
 
 // ─── MOBILE MENU ───
 document.addEventListener('DOMContentLoaded', () => {
+  if (typeof lucide !== 'undefined') lucide.createIcons();
   const menuBtn = document.querySelector('.menu-btn');
   const nav = document.querySelector('.nav');
   if (menuBtn && nav) {
@@ -351,11 +453,66 @@ document.addEventListener('DOMContentLoaded', () => {
     registerForm.querySelector('.btn-primary')?.addEventListener('click', handleRegister);
   }
 
+  const searchBtn = document.querySelector('.search-bar button');
+  const searchInput = document.querySelector('.search-bar input');
+  if (searchBtn && searchInput) {
+    searchBtn.addEventListener('click', () => {
+      const q = searchInput.value.trim();
+      if (q) window.location.href = `/catalogue.html?search=${encodeURIComponent(q)}`;
+    });
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const q = searchInput.value.trim();
+        if (q) window.location.href = `/catalogue.html?search=${encodeURIComponent(q)}`;
+      }
+    });
+  }
+
   if (document.querySelector('.cart-items')) fetchCart();
+  if (document.querySelector('.cart-badge') && isLoggedIn()) {
+    api('/panier').then(items => {
+      cartItems = items;
+      updateCartBadge();
+    }).catch(() => {});
+  }
   if (document.querySelector('.product-grid')) loadCatalogue();
   if (document.querySelector('.product-info-detail')) loadProduct();
   if (document.querySelector('.order-history tbody')) loadOrders();
   if (document.querySelector('.kpi-grid')) loadAdminStats();
+  if (document.querySelector('.checkout-layout')) loadCheckout();
+  if (document.querySelector('.confirmation-page')) loadConfirmation();
+  if (document.querySelector('.account-page')) loadAccount();
+  if (document.querySelector('.admin-table') && document.querySelector('.admin-main') && !document.title.includes('Commandes')) loadAdminProducts();
+  if (document.querySelector('.admin-table') && document.querySelector('.admin-main') && document.title.includes('Commandes')) loadAdminOrders();
+});
+
+// ─── CATALOGUE FILTERS & SORT ───
+document.addEventListener('change', (e) => {
+  const sortSelect = e.target.closest('.sort-select');
+  if (sortSelect) {
+    const map = { 'Prix croissant': 'prix_croissant', 'Prix décroissant': 'prix_decroissant', 'Nouveautés': 'nouveautes' };
+    const sortVal = map[sortSelect.value] || '';
+    const url = new URL(window.location.href);
+    if (sortVal) url.searchParams.set('sort', sortVal);
+    else url.searchParams.delete('sort');
+    window.location.href = url.toString();
+  }
+});
+
+document.addEventListener('click', (e) => {
+  const applyBtn = e.target.closest('.filter-section .btn');
+  if (applyBtn && applyBtn.textContent.includes('Appliquer')) {
+    const checked = Array.from(document.querySelectorAll('.filter-group input[type="checkbox"]:checked'))
+      .map(cb => cb.parentElement.textContent.trim().toLowerCase())
+      .filter(t => ['vêtements', 'chaussures', 'accessoires'].includes(t));
+    const prixMax = document.querySelector('.price-range input')?.value || 200;
+    const url = new URL('/catalogue.html', window.location.origin);
+    if (checked.length === 1) url.searchParams.set('cat', checked[0]);
+    if (parseInt(prixMax) < 200) url.searchParams.set('prix_max', prixMax);
+    const search = new URLSearchParams(window.location.search).get('search');
+    if (search) url.searchParams.set('search', search);
+    window.location.href = url.toString();
+  }
 });
 
 // ─── VARIANT SELECTORS ───
@@ -415,11 +572,18 @@ document.addEventListener('click', (e) => {
 document.addEventListener('click', async (e) => {
   const payBtn = e.target.closest('.checkout-layout .btn-primary');
   if (!payBtn || !payBtn.textContent.includes('Payer')) return;
+  e.preventDefault();
+
+  payBtn.disabled = true;
+  payBtn.textContent = 'Commande en cours...';
 
   try {
     const data = await api('/commandes', { method: 'POST' });
+    localStorage.setItem('lastOrderId', data.id);
     window.location.href = '/confirmation.html';
   } catch (err) {
+    payBtn.disabled = false;
+    payBtn.textContent = 'Payer';
     alert(err.message);
   }
 });
@@ -442,3 +606,165 @@ document.addEventListener('change', async (e) => {
     alert(err.message);
   }
 });
+
+// ─── ADMIN PRODUCTS ───
+let editingProductId = null;
+
+async function loadAdminProducts() {
+  const tbody = document.querySelector('.admin-table tbody');
+  if (!tbody) return;
+
+  try {
+    const produits = await api('/produits');
+    tbody.innerHTML = produits.map(p => `
+      <tr>
+        <td><img src="${p.image_url || ''}" alt="${p.nom}" style="width:40px;height:40px;border-radius:8px;object-fit:cover;background:var(--color-canvas-mist)"></td>
+        <td><strong>${p.nom}</strong></td>
+        <td>${p.prix.toFixed(2)} €</td>
+        <td>${p.stock}</td>
+        <td>${p.categorie}</td>
+        <td>
+          <div class="admin-actions">
+            <button class="btn btn-ghost btn-sm" onclick="adminEditProduct(${p.id})"><i data-lucide="pencil"></i></button>
+            <button class="btn btn-ghost btn-sm" style="color:var(--color-error)" onclick="adminDeleteProduct(${p.id})"><i data-lucide="trash-2"></i></button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  } catch (e) {
+    console.error('Erreur chargement produits admin:', e);
+  }
+}
+
+function adminEditProduct(id) {
+  api(`/produits/${id}`).then(p => {
+    editingProductId = id;
+    const form = document.querySelector('.admin-main .card:last-child');
+    if (!form) return;
+    const inputs = form.querySelectorAll('.input, textarea, select');
+    if (inputs[0]) inputs[0].value = p.nom;
+    if (inputs[1]) inputs[1].value = p.prix;
+    if (inputs[2]) inputs[2].value = p.stock;
+    const catMap = { 'vetements': 'Vêtements', 'chaussures': 'Chaussures', 'accessoires': 'Accessoires' };
+    if (inputs[3]) inputs[3].value = catMap[p.categorie] || p.categorie;
+    if (inputs[4]) inputs[4].value = p.description || '';
+    form.scrollIntoView({ behavior: 'smooth' });
+  });
+}
+
+async function adminDeleteProduct(id) {
+  if (!confirm('Supprimer ce produit ?')) return;
+  try {
+    await api(`/produits/${id}`, { method: 'DELETE' });
+    loadAdminProducts();
+  } catch (err) { alert(err.message); }
+}
+
+function adminSaveProduct() {
+  const form = document.querySelector('.admin-main .card:last-child');
+  if (!form) return;
+  const inputs = form.querySelectorAll('.input, textarea, select');
+  const nom = inputs[0]?.value.trim();
+  const prix = parseFloat(inputs[1]?.value);
+  const stock = parseInt(inputs[2]?.value) || 0;
+  const catMap = { 'Vêtements': 'vetements', 'Chaussures': 'chaussures', 'Accessoires': 'accessoires' };
+  const categorie = catMap[inputs[3]?.value] || 'vetements';
+  const description = inputs[4]?.value || '';
+
+  if (!nom || isNaN(prix)) { alert('Nom et prix requis'); return; }
+
+  const body = JSON.stringify({ nom, prix, stock, categorie, description });
+
+  if (editingProductId) {
+    api(`/produits/${editingProductId}`, { method: 'PUT', body }).then(() => {
+      editingProductId = null;
+      adminResetForm();
+      loadAdminProducts();
+    }).catch(err => alert(err.message));
+  } else {
+    api('/produits', { method: 'POST', body }).then(() => {
+      adminResetForm();
+      loadAdminProducts();
+    }).catch(err => alert(err.message));
+  }
+}
+
+function adminResetForm() {
+  editingProductId = null;
+  const form = document.querySelector('.admin-main .card:last-child');
+  if (!form) return;
+  form.querySelectorAll('.input, textarea').forEach(i => i.value = '');
+  form.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+}
+
+// ─── ADMIN ORDERS ───
+async function loadAdminOrders() {
+  const tbody = document.querySelector('.admin-table tbody');
+  if (!tbody) return;
+
+  try {
+    const orders = await api('/commandes');
+    tbody.innerHTML = orders.map(o => {
+      const statusLabel = o.statut === 'en_attente' ? 'En attente'
+        : o.statut === 'preparation' ? 'En préparation'
+        : o.statut === 'expediee' ? 'Expédiée'
+        : o.statut === 'livree' ? 'Livrée' : 'Annulée';
+      const clientName = o.utilisateur ? `${o.utilisateur.prenom} ${o.utilisateur.nom}` : '—';
+      const itemCount = o.articles ? o.articles.length : 0;
+      return `
+        <tr>
+          <td>#${o.id}</td>
+          <td>${clientName}</td>
+          <td>${new Date(o.date_creation).toLocaleDateString()}</td>
+          <td>${o.total.toFixed(2)} €</td>
+          <td>${itemCount}</td>
+          <td>
+            <select class="input" style="width:auto;padding:4px 24px 4px 8px;height:32px;font-size:0.8rem" data-order-id="${o.id}">
+              <option value="en_attente" ${o.statut==='en_attente'?'selected':''}>En attente</option>
+              <option value="preparation" ${o.statut==='preparation'?'selected':''}>En préparation</option>
+              <option value="expediee" ${o.statut==='expediee'?'selected':''}>Expédiée</option>
+              <option value="livree" ${o.statut==='livree'?'selected':''}>Livrée</option>
+              <option value="annulee" ${o.statut==='annulee'?'selected':''}>Annulée</option>
+            </select>
+          </td>
+          <td>
+            <div class="admin-actions">
+              <button class="btn btn-ghost btn-sm" onclick="adminViewOrder(${o.id})"><i data-lucide="eye"></i></button>
+              <button class="btn btn-ghost btn-sm" style="color:var(--color-error)" onclick="adminCancelOrder(${o.id})"><i data-lucide="x"></i></button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  } catch (e) {
+    console.error('Erreur chargement commandes admin:', e);
+  }
+}
+
+async function adminViewOrder(id) {
+  try {
+    const o = await api(`/commandes/${id}`);
+    const client = o.utilisateur ? `${o.utilisateur.prenom} ${o.utilisateur.nom}` : '—';
+    const items = o.articles.map(a => `  - ${a.nom} × ${a.quantite} : ${a.total.toFixed(2)} €`).join('\n');
+    alert(
+      `Commande #${o.id}\n` +
+      `Client: ${client}\n` +
+      `Date: ${new Date(o.date_creation).toLocaleDateString()}\n` +
+      `Statut: ${o.statut}\n` +
+      `Articles:\n${items}\n` +
+      `Total: ${o.total.toFixed(2)} €`
+    );
+  } catch (err) { alert(err.message); }
+}
+
+async function adminCancelOrder(id) {
+  if (!confirm('Annuler cette commande ?')) return;
+  try {
+    await api(`/commandes/${id}/statut`, {
+      method: 'PUT', body: JSON.stringify({ statut: 'annulee' })
+    });
+    loadAdminOrders();
+  } catch (err) { alert(err.message); }
+}

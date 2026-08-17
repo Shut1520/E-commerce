@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gestion Produits - StyleShop Admin</title>
   <link rel="stylesheet" href="../css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body>
   <header class="header">
     <div class="container">
-      <a href="../index.html" class="logo" style="font-size:1.15rem">Style<span>Shop</span> <span style="font-size:0.7rem;color:var(--gray-400);font-weight:400">Admin</span></a>
-      <button class="menu-btn admin-menu-toggle">☰</button>
+      <a href="../index.html" class="logo" style="font-size:1.15rem">Style<span>.</span> <span style="font-size:var(--text-body-sm);color:var(--color-muted-gray);font-weight:var(--font-weight-regular)">Admin</span></a>
+      <button class="menu-btn admin-menu-toggle"><i data-lucide="menu"></i></button>
       <nav class="nav">
-        <span style="font-size:0.85rem;color:var(--gray-500)">admin@styleshop.fr</span>
-        <a href="../connexion.html" style="font-size:0.85rem">Déconnexion</a>
+        <span style="font-size:var(--text-body);color:var(--color-muted-gray)">admin@styleshop.fr</span>
+        <a href="../connexion.html" style="font-size:var(--text-body)">Déconnexion</a>
       </nav>
     </div>
   </header>
@@ -21,18 +22,18 @@
   <div class="admin-layout">
     <aside class="admin-sidebar">
       <div class="nav-label">Navigation</div>
-      <a href="dashboard.html">📊 Dashboard</a>
-      <a href="produits.html" class="active">📦 Produits</a>
-      <a href="commandes.html">📋 Commandes</a>
-      <a href="#">👥 Utilisateurs</a>
+      <a href="dashboard.html"><i data-lucide="bar-chart-2"></i> Dashboard</a>
+      <a href="produits.html" class="active"><i data-lucide="package"></i> Produits</a>
+      <a href="commandes.html"><i data-lucide="clipboard-list"></i> Commandes</a>
+      <a href="#"><i data-lucide="users"></i> Utilisateurs</a>
       <div class="nav-label">Client</div>
-      <a href="../index.html">🏠 Voir le site</a>
+      <a href="../index.html"><i data-lucide="home"></i> Voir le site</a>
     </aside>
 
     <main class="admin-main">
       <div class="admin-header">
         <h1>Produits</h1>
-        <button class="btn btn-primary">+ Ajouter un produit</button>
+        <button class="btn btn-primary" onclick="adminResetForm();document.querySelector('.admin-main .card:last-child').scrollIntoView({behavior:'smooth'})">+ Ajouter un produit</button>
       </div>
 
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
@@ -58,97 +59,13 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td style="font-size:1.5rem">👕</td>
-              <td><strong>T-Shirt Blanc Premium</strong></td>
-              <td>29,99 €</td>
-              <td>45</td>
-              <td>Vêtements</td>
-              <td>
-                <div class="admin-actions">
-                  <button class="btn btn-ghost btn-sm">✎</button>
-                  <button class="btn btn-ghost btn-sm" style="color:var(--red-500)">🗑</button>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td style="font-size:1.5rem">👖</td>
-              <td><strong>Jean Bleu Slim</strong></td>
-              <td>49,99 €</td>
-              <td>12</td>
-              <td>Vêtements</td>
-              <td>
-                <div class="admin-actions">
-                  <button class="btn btn-ghost btn-sm">✎</button>
-                  <button class="btn btn-ghost btn-sm" style="color:var(--red-500)">🗑</button>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td style="font-size:1.5rem">🧢</td>
-              <td><strong>Casquette Street Noir</strong></td>
-              <td>19,99 €</td>
-              <td>78</td>
-              <td>Accessoires</td>
-              <td>
-                <div class="admin-actions">
-                  <button class="btn btn-ghost btn-sm">✎</button>
-                  <button class="btn btn-ghost btn-sm" style="color:var(--red-500)">🗑</button>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td style="font-size:1.5rem">👟</td>
-              <td><strong>Sneakers Classic White</strong></td>
-              <td>89,99 €</td>
-              <td>23</td>
-              <td>Chaussures</td>
-              <td>
-                <div class="admin-actions">
-                  <button class="btn btn-ghost btn-sm">✎</button>
-                  <button class="btn btn-ghost btn-sm" style="color:var(--red-500)">🗑</button>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td style="font-size:1.5rem">🧥</td>
-              <td><strong>Veste en Jean</strong></td>
-              <td>79,99 €</td>
-              <td>8</td>
-              <td>Vêtements</td>
-              <td>
-                <div class="admin-actions">
-                  <button class="btn btn-ghost btn-sm">✎</button>
-                  <button class="btn btn-ghost btn-sm" style="color:var(--red-500)">🗑</button>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td style="font-size:1.5rem">👜</td>
-              <td><strong>Sac à Main</strong></td>
-              <td>59,99 €</td>
-              <td>34</td>
-              <td>Accessoires</td>
-              <td>
-                <div class="admin-actions">
-                  <button class="btn btn-ghost btn-sm">✎</button>
-                  <button class="btn btn-ghost btn-sm" style="color:var(--red-500)">🗑</button>
-                </div>
-              </td>
-            </tr>
+            <tr><td colspan="6" style="text-align:center;color:var(--color-muted-gray);padding:24px">Chargement...</td></tr>
           </tbody>
         </table>
       </div>
 
-      <div class="pagination" style="justify-content:flex-end;margin-top:20px">
-        <button class="page-btn active">1</button>
-        <button class="page-btn">2</button>
-        <button class="page-btn">3</button>
-        <button class="page-btn">▶</button>
-      </div>
-
       <div style="margin-top:32px" class="card">
-        <h3 style="font-size:0.9rem;font-weight:600;margin-bottom:16px">Ajouter / Modifier un produit</h3>
+        <h3 style="font-size:var(--text-body);font-weight:var(--font-weight-semibold);margin-bottom:var(--spacing-16)">Ajouter / Modifier un produit</h3>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
           <div class="form-group">
             <label class="form-label">Nom du produit</label>
@@ -156,7 +73,7 @@
           </div>
           <div class="form-group">
             <label class="form-label">Prix (€)</label>
-            <input type="number" class="input" placeholder="29.99">
+            <input type="number" class="input" placeholder="29.99" step="0.01">
           </div>
           <div class="form-group">
             <label class="form-label">Stock</label>
@@ -180,8 +97,8 @@
           </div>
         </div>
         <div style="display:flex;gap:12px;margin-top:16px">
-          <button class="btn btn-primary">Enregistrer</button>
-          <button class="btn btn-secondary">Annuler</button>
+          <button class="btn btn-primary" onclick="adminSaveProduct()">Enregistrer</button>
+          <button class="btn btn-secondary" onclick="adminResetForm()">Annuler</button>
         </div>
       </div>
     </main>

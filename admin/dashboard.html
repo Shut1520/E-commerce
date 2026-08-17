@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard Admin - StyleShop</title>
   <link rel="stylesheet" href="../css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body>
   <header class="header">
     <div class="container">
-      <a href="../index.html" class="logo" style="font-size:1.15rem">Style<span>Shop</span> <span style="font-size:0.7rem;color:var(--gray-400);font-weight:400">Admin</span></a>
-      <button class="menu-btn admin-menu-toggle">☰</button>
+      <a href="../index.html" class="logo" style="font-size:1.15rem">Style<span>.</span> <span style="font-size:var(--text-body-sm);color:var(--color-muted-gray);font-weight:var(--font-weight-regular)">Admin</span></a>
+      <button class="menu-btn admin-menu-toggle"><i data-lucide="menu"></i></button>
       <nav class="nav">
-        <span style="font-size:0.85rem;color:var(--gray-500)">admin@styleshop.fr</span>
-        <a href="../connexion.html" style="font-size:0.85rem">Déconnexion</a>
+        <span style="font-size:var(--text-body);color:var(--color-muted-gray)">admin@styleshop.fr</span>
+        <a href="../connexion.html" style="font-size:var(--text-body)">Déconnexion</a>
       </nav>
     </div>
   </header>
@@ -21,12 +22,12 @@
   <div class="admin-layout">
     <aside class="admin-sidebar">
       <div class="nav-label">Navigation</div>
-      <a href="dashboard.html" class="active">📊 Dashboard</a>
-      <a href="produits.html">📦 Produits</a>
-      <a href="commandes.html">📋 Commandes</a>
-      <a href="#">👥 Utilisateurs</a>
+      <a href="dashboard.html" class="active"><i data-lucide="bar-chart-2"></i> Dashboard</a>
+      <a href="produits.html"><i data-lucide="package"></i> Produits</a>
+      <a href="commandes.html"><i data-lucide="clipboard-list"></i> Commandes</a>
+      <a href="#"><i data-lucide="users"></i> Utilisateurs</a>
       <div class="nav-label">Client</div>
-      <a href="../index.html">🏠 Voir le site</a>
+      <a href="../index.html"><i data-lucide="home"></i> Voir le site</a>
     </aside>
 
     <main class="admin-main">
@@ -64,17 +65,17 @@
 
       <div style="display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-bottom:32px">
         <div class="card">
-          <h3 style="font-size:0.9rem;font-weight:600;margin-bottom:16px">Évolution des ventes (30 jours)</h3>
+          <h3 style="font-size:var(--text-body);font-weight:var(--font-weight-semibold);margin-bottom:var(--spacing-16)">Évolution des ventes (30 jours)</h3>
           <div class="chart-placeholder">📈 Graphique d'évolution des ventes</div>
         </div>
         <div class="card">
-          <h3 style="font-size:0.9rem;font-weight:600;margin-bottom:16px">Répartition des ventes</h3>
+          <h3 style="font-size:var(--text-body);font-weight:var(--font-weight-semibold);margin-bottom:var(--spacing-16)">Répartition des ventes</h3>
           <div class="chart-placeholder">🥧 Graphique circulaire</div>
         </div>
       </div>
 
       <div class="card">
-        <h3 style="font-size:0.9rem;font-weight:600;margin-bottom:16px">Dernières commandes</h3>
+        <h3 style="font-size:var(--text-body);font-weight:var(--font-weight-semibold);margin-bottom:var(--spacing-16)">Dernières commandes</h3>
         <table class="admin-table">
           <thead>
             <tr>

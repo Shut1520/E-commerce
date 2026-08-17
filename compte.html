@@ -5,19 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mon Compte - StyleShop</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body>
   <header class="header">
     <div class="container">
       <a href="index.html" class="logo">Style<span>Shop</span></a>
-      <button class="menu-btn">☰</button>
+      <button class="menu-btn"><i data-lucide="menu"></i></button>
       <nav class="nav">
         <a href="index.html">Accueil</a>
         <a href="catalogue.html">Catalogue</a>
         <a href="compte.html" class="active">Mon Compte</a>
         <div class="nav-icons">
-          <a href="catalogue.html">🔍</a>
-          <a href="panier.html">🛒<span class="cart-badge">0</span></a>
+          <a href="catalogue.html"><i data-lucide="search"></i></a>
+          <a href="panier.html"><i data-lucide="shopping-bag"></i><span class="cart-badge">0</span></a>
         </div>
       </nav>
     </div>
@@ -30,10 +31,9 @@
       <aside class="account-sidebar">
         <div class="card" style="padding:16px">
           <nav>
-            <a href="#" class="active">📋 Tableau de bord</a>
-            <a href="#">👤 Informations</a>
-            <a href="#">📦 Mes commandes</a>
-            <a href="connexion.html">🚪 Déconnexion</a>
+            <a href="#" class="active"><i data-lucide="layout-dashboard"></i> Tableau de bord</a>
+            <a href="panier.html"><i data-lucide="shopping-bag"></i> Mon panier</a>
+            <a href="connexion.html"><i data-lucide="log-out"></i> Déconnexion</a>
           </nav>
         </div>
       </aside>
@@ -41,15 +41,14 @@
       <main>
         <div class="card info-card" style="margin-bottom:24px">
           <div>
-            <p style="font-size:0.8rem;color:var(--gray-500)">Bienvenue</p>
-            <h3 style="font-size:1.125rem">Jean Dupont</h3>
-            <p style="font-size:0.85rem;color:var(--gray-500)">jean.dupont@email.com</p>
+            <p style="font-size:var(--text-body-sm);color:var(--color-muted-gray)">Bienvenue</p>
+            <h3 style="font-size:var(--text-body-lg)">Chargement...</h3>
+            <p style="font-size:var(--text-body);color:var(--color-muted-gray)"></p>
           </div>
-          <button class="btn btn-secondary btn-sm">Modifier</button>
         </div>
 
         <div class="card">
-          <h3 style="font-size:1rem;font-weight:600;margin-bottom:16px">Mes commandes récentes</h3>
+          <h3 style="font-size:var(--text-body-lg);font-weight:var(--font-weight-semibold);margin-bottom:var(--spacing-16)">Mes commandes récentes</h3>
           <div class="order-history">
             <table>
               <thead>
@@ -61,30 +60,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>#1042</td>
-                  <td>01/06/2025</td>
-                  <td>89,90 €</td>
-                  <td><span class="status-badge status-delivered">Livrée</span></td>
-                </tr>
-                <tr>
-                  <td>#1041</td>
-                  <td>15/05/2025</td>
-                  <td>45,50 €</td>
-                  <td><span class="status-badge status-delivered">Livrée</span></td>
-                </tr>
-                <tr>
-                  <td>#1038</td>
-                  <td>02/05/2025</td>
-                  <td>129,99 €</td>
-                  <td><span class="status-badge status-cancelled">Annulée</span></td>
-                </tr>
-                <tr>
-                  <td>#1035</td>
-                  <td>18/04/2025</td>
-                  <td>74,99 €</td>
-                  <td><span class="status-badge status-pending">En attente</span></td>
-                </tr>
+                <tr><td colspan="4" style="text-align:center;color:var(--color-muted-gray);padding:24px">Chargement...</td></tr>
               </tbody>
             </table>
           </div>
@@ -97,7 +73,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="index.html" class="logo" style="color:var(--white);font-size:1.25rem">Style<span style="color:var(--blue-300)">Shop</span></a>
+          <a href="index.html" class="logo" style="color:var(--color-pure-white);font-size:1.25rem">Style<span style="color:var(--color-violet-wash)">.</span></a>
           <p>Votre destination mode préférée.</p>
         </div>
         <div>

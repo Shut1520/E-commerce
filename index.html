@@ -5,19 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>StyleShop - Vêtements & Accessoires</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body>
   <header class="header">
     <div class="container">
-      <a href="index.html" class="logo">Style<span>Shop</span></a>
-      <button class="menu-btn">☰</button>
+      <a href="index.html" class="logo">Style<span>.</span></a>
+      <button class="menu-btn"><i data-lucide="menu"></i></button>
       <nav class="nav">
         <a href="index.html" class="active">Accueil</a>
         <a href="catalogue.html">Catalogue</a>
         <a href="compte.html">Mon Compte</a>
         <div class="nav-icons">
-          <a href="catalogue.html">🔍</a>
-          <a href="panier.html">🛒<span class="cart-badge">0</span></a>
+          <a href="catalogue.html"><i data-lucide="search"></i></a>
+          <a href="panier.html"><i data-lucide="shopping-bag"></i><span class="cart-badge">0</span></a>
         </div>
       </nav>
     </div>
@@ -25,32 +26,58 @@
 
   <section class="hero">
     <div class="container">
-      <h1>Nouvelle Collection Été</h1>
-      <p>Découvrez les tendances de la saison avec des pièces modernes et intemporelles pour homme et femme.</p>
-      <a href="catalogue.html" class="btn btn-lg" style="background:var(--white);color:var(--blue-600)">Découvrir →</a>
-    </div>
-  </section>
+      <div class="hero-floating-cards">
+        <div class="hero-product-card" onclick="location.href='produit.html?id=1'">
+          <div class="card-img"><img src="img/t-shirt_blanc.jpg" alt="T-Shirt Blanc"></div>
+          <div class="card-body">
+            <div class="card-brand">T-Shirt Blanc</div>
+            <div class="card-rating">★★★★☆ 24 avis</div>
+          </div>
+        </div>
+        <div class="hero-product-card" onclick="location.href='produit.html?id=3'">
+          <div class="card-img"><img src="img/sneakers.jpg" alt="Sneakers Classic"></div>
+          <div class="card-body">
+            <div class="card-brand">Sneakers Classic</div>
+            <div class="card-rating">★★★★☆ 18 avis</div>
+          </div>
+        </div>
+        <div class="hero-product-card" onclick="location.href='produit.html?id=6'">
+          <div class="card-img"><img src="img/robe_fleurie.jpg" alt="Robe Fleurie"></div>
+          <div class="card-body">
+            <div class="card-brand">Robe Fleurie</div>
+            <div class="card-rating">★★★★★ 31 avis</div>
+          </div>
+        </div>
+        <div class="hero-product-card" onclick="location.href='produit.html?id=12'">
+          <div class="card-img"><img src="img/montre.jpg" alt="Montre Classique"></div>
+          <div class="card-body">
+            <div class="card-brand">Montre Classique</div>
+            <div class="card-rating">★★★★☆ 12 avis</div>
+          </div>
+        </div>
+      </div>
 
-  <section class="categories">
-    <div class="container">
-      <h2 class="section-title">Catégories</h2>
-      <p class="section-subtitle">Explorez notre sélection par catégorie</p>
-      <div class="categories-grid">
-        <div class="category-card" onclick="location.href='catalogue.html?cat=vetements'">
-          <div class="category-icon">👕</div>
-          <h3>Vêtements</h3>
-          <p>T-shirts, jeans, vestes et plus</p>
-        </div>
-        <div class="category-card" onclick="location.href='catalogue.html?cat=chaussures'">
-          <div class="category-icon">👟</div>
-          <h3>Chaussures</h3>
-          <p>Sneakers, boots, sandales</p>
-        </div>
-        <div class="category-card" onclick="location.href='catalogue.html?cat=accessoires'">
-          <div class="category-icon">🎒</div>
-          <h3>Accessoires</h3>
-          <p>Sacs, bijoux, casquettes</p>
-        </div>
+      <h1>Découvrez votre style</h1>
+      <p>Des vêtements, chaussures et accessoires soigneusement sélectionnés pour toutes les occasions.</p>
+
+      <div class="search-bar">
+        <input type="text" placeholder="Que recherchez-vous ?">
+        <button><i data-lucide="arrow-right"></i></button>
+      </div>
+
+      <div class="category-pills">
+        <a href="catalogue.html?cat=vetements" class="category-pill">
+          <span class="pill-icon"><i data-lucide="shirt"></i></span>
+          <span>Vêtements</span>
+        </a>
+        <a href="catalogue.html?cat=chaussures" class="category-pill">
+          <span class="pill-icon"><i data-lucide="footprints"></i></span>
+          <span>Chaussures</span>
+        </a>
+        <a href="catalogue.html?cat=accessoires" class="category-pill">
+          <span class="pill-icon"><i data-lucide="briefcase"></i></span>
+          <span>Accessoires</span>
+        </a>
       </div>
     </div>
   </section>
@@ -66,36 +93,36 @@
       </div>
       <div class="product-grid">
         <div class="product-card" onclick="location.href='produit.html?id=1'">
-          <div class="product-img">👕</div>
+          <div class="product-img"><img src="img/t-shirt_blanc.jpg" alt="T-Shirt Blanc Premium"></div>
           <div class="product-info">
-            <p class="category-tag">Vêtements</p>
+            <p class="category-tag">vêtements</p>
             <h3>T-Shirt Blanc Premium</h3>
             <div class="rating">★★★★☆</div>
             <p class="price">29,99 €</p>
           </div>
         </div>
         <div class="product-card" onclick="location.href='produit.html?id=2'">
-          <div class="product-img">👖</div>
+          <div class="product-img"><img src="img/jean_bleu.jpg" alt="Jean Bleu Slim"></div>
           <div class="product-info">
-            <p class="category-tag">Vêtements</p>
+            <p class="category-tag">vêtements</p>
             <h3>Jean Bleu Slim</h3>
             <div class="rating">★★★★★</div>
             <p class="price">49,99 €</p>
           </div>
         </div>
         <div class="product-card" onclick="location.href='produit.html?id=3'">
-          <div class="product-img">👟</div>
+          <div class="product-img"><img src="img/sneakers.jpg" alt="Sneakers Classic White"></div>
           <div class="product-info">
-            <p class="category-tag">Chaussures</p>
+            <p class="category-tag">chaussures</p>
             <h3>Sneakers Classic White</h3>
             <div class="rating">★★★★☆</div>
             <p class="price">89,99 €</p>
           </div>
         </div>
         <div class="product-card" onclick="location.href='produit.html?id=4'">
-          <div class="product-img">🧢</div>
+          <div class="product-img"><img src="img/casquette.jfif" alt="Casquette Street Noir"></div>
           <div class="product-info">
-            <p class="category-tag">Accessoires</p>
+            <p class="category-tag">accessoires</p>
             <h3>Casquette Street Noir</h3>
             <div class="rating">★★★☆☆</div>
             <p class="price">19,99 €</p>
@@ -109,8 +136,8 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="index.html" class="logo" style="color:var(--white);font-size:1.25rem">Style<span style="color:var(--blue-300)">Shop</span></a>
-          <p>Votre destination mode préférée. Des vêtements, chaussures et accessoires pour tous les styles.</p>
+          <a href="index.html" class="logo" style="color:var(--color-pure-white);font-size:1.25rem">Style<span style="color:var(--color-violet-wash)">.</span></a>
+          <p>Votre destination mode préférée.</p>
         </div>
         <div>
           <h4>Liens</h4>

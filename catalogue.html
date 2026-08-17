@@ -5,19 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Catalogue - StyleShop</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body>
   <header class="header">
     <div class="container">
       <a href="index.html" class="logo">Style<span>Shop</span></a>
-      <button class="menu-btn">☰</button>
+      <button class="menu-btn"><i data-lucide="menu"></i></button>
       <nav class="nav">
         <a href="index.html">Accueil</a>
         <a href="catalogue.html" class="active">Catalogue</a>
         <a href="compte.html">Mon Compte</a>
         <div class="nav-icons">
-          <a href="catalogue.html">🔍</a>
-          <a href="panier.html">🛒<span class="cart-badge">0</span></a>
+          <a href="catalogue.html"><i data-lucide="search"></i></a>
+          <a href="panier.html"><i data-lucide="shopping-bag"></i><span class="cart-badge">0</span></a>
         </div>
       </nav>
     </div>
@@ -39,7 +40,7 @@
         <div class="price-range">
           <input type="range" min="0" max="200" value="100" class="input" style="height:auto;padding:0">
         </div>
-        <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--gray-500);margin-top:4px">
+        <div style="display:flex;justify-content:space-between;font-size:var(--text-body-sm);color:var(--color-muted-gray);margin-top:var(--spacing-4)">
           <span>0 €</span><span>200 €</span>
         </div>
       </div>
@@ -72,7 +73,7 @@
 
       <div class="product-grid">
         <div class="product-card" onclick="location.href='produit.html?id=1'">
-          <div class="product-img">👕</div>
+          <div class="product-img"><img src="img/t-shirt_blanc.jpg" alt="T-Shirt Blanc Premium"></div>
           <div class="product-info">
             <p class="category-tag">Vêtements</p>
             <h3>T-Shirt Blanc Premium</h3>
@@ -81,7 +82,7 @@
           </div>
         </div>
         <div class="product-card" onclick="location.href='produit.html?id=2'">
-          <div class="product-img">👖</div>
+          <div class="product-img"><img src="img/jean_bleu.jpg" alt="Jean Bleu Slim"></div>
           <div class="product-info">
             <p class="category-tag">Vêtements</p>
             <h3>Jean Bleu Slim</h3>
@@ -90,7 +91,7 @@
           </div>
         </div>
         <div class="product-card" onclick="location.href='produit.html?id=3'">
-          <div class="product-img">👟</div>
+          <div class="product-img"><img src="img/sneakers.jpg" alt="Sneakers Classic White"></div>
           <div class="product-info">
             <p class="category-tag">Chaussures</p>
             <h3>Sneakers Classic White</h3>
@@ -99,7 +100,7 @@
           </div>
         </div>
         <div class="product-card" onclick="location.href='produit.html?id=4'">
-          <div class="product-img">🧢</div>
+          <div class="product-img"><img src="img/casquette.jfif" alt="Casquette Street Noir"></div>
           <div class="product-info">
             <p class="category-tag">Accessoires</p>
             <h3>Casquette Street Noir</h3>
@@ -108,7 +109,7 @@
           </div>
         </div>
         <div class="product-card" onclick="location.href='produit.html?id=5'">
-          <div class="product-img">🧥</div>
+          <div class="product-img"><img src="img/veste_en_jean.jfif" alt="Veste en Jean"></div>
           <div class="product-info">
             <p class="category-tag">Vêtements</p>
             <h3>Veste en Jean</h3>
@@ -117,7 +118,7 @@
           </div>
         </div>
         <div class="product-card" onclick="location.href='produit.html?id=6'">
-          <div class="product-img">👗</div>
+          <div class="product-img"><img src="img/robe_fleurie.jpg" alt="Robe Fleurie"></div>
           <div class="product-info">
             <p class="category-tag">Vêtements</p>
             <h3>Robe Fleurie</h3>
@@ -126,7 +127,7 @@
           </div>
         </div>
         <div class="product-card" onclick="location.href='produit.html?id=7'">
-          <div class="product-img">👞</div>
+          <div class="product-img"><img src="img/mocassins_cuir.jfif" alt="Mocassins Cuir"></div>
           <div class="product-info">
             <p class="category-tag">Chaussures</p>
             <h3>Mocassins Cuir</h3>
@@ -134,8 +135,8 @@
             <p class="price">99,99 €</p>
           </div>
         </div>
-        <<div class="product-card" onclick="location.href='produit.html?id=8'">
-          <div class="product-img">👜</div>
+        <div class="product-card" onclick="location.href='produit.html?id=8'">
+          <div class="product-img"><img src="img/sac_a_main.jfif" alt="Sac à Main"></div>
           <div class="product-info">
             <p class="category-tag">Accessoires</p>
             <h3>Sac à Main</h3>
@@ -144,7 +145,7 @@
           </div>
         </div>
         <div class="product-card" onclick="location.href='produit.html?id=9'">
-          <div class="product-img">🧣</div>
+          <div class="product-img"><img src="img/echarpe.jfif" alt="Écharpe Cachemire"></div>
           <div class="product-info">
             <p class="category-tag">Accessoires</p>
             <h3>Écharpe Cachemire</h3>
@@ -153,7 +154,7 @@
           </div>
         </div>
         <div class="product-card" onclick="location.href='produit.html?id=10'">
-          <div class="product-img">👚</div>
+          <div class="product-img"><img src="img/sweat_a_capuche.jfif" alt="Sweat à Capuche"></div>
           <div class="product-info">
             <p class="category-tag">Vêtements</p>
             <h3>Sweat à Capuche</h3>
@@ -162,7 +163,7 @@
           </div>
         </div>
         <div class="product-card" onclick="location.href='produit.html?id=11'">
-          <div class="product-img">👠</div>
+          <div class="product-img"><img src="img/talon_noir.jfif" alt="Talon Noir"></div>
           <div class="product-info">
             <p class="category-tag">Chaussures</p>
             <h3>Talon Noir</h3>
@@ -171,7 +172,7 @@
           </div>
         </div>
         <div class="product-card" onclick="location.href='produit.html?id=12'">
-          <div class="product-img">⌚</div>
+          <div class="product-img"><img src="img/montre.jpg" alt="Montre Classique"></div>
           <div class="product-info">
             <p class="category-tag">Accessoires</p>
             <h3>Montre Classique</h3>
@@ -194,7 +195,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="index.html" class="logo" style="color:var(--white);font-size:1.25rem">Style<span style="color:var(--blue-300)">Shop</span></a>
+          <a href="index.html" class="logo" style="color:var(--color-pure-white);font-size:1.25rem">Style<span style="color:var(--color-violet-wash)">.</span></a>
           <p>Votre destination mode préférée.</p>
         </div>
         <div>

@@ -5,29 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Commande Confirmée - StyleShop</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body>
   <header class="header">
     <div class="container">
       <a href="index.html" class="logo">Style<span>Shop</span></a>
-      <button class="menu-btn">☰</button>
+      <button class="menu-btn"><i data-lucide="menu"></i></button>
       <nav class="nav">
         <a href="index.html">Accueil</a>
         <a href="catalogue.html">Catalogue</a>
         <a href="compte.html">Mon Compte</a>
         <div class="nav-icons">
-          <a href="catalogue.html">🔍</a>
-          <a href="panier.html">🛒<span class="cart-badge">0</span></a>
+          <a href="catalogue.html"><i data-lucide="search"></i></a>
+          <a href="panier.html"><i data-lucide="shopping-bag"></i><span class="cart-badge">0</span></a>
         </div>
       </nav>
     </div>
   </header>
 
   <div class="confirmation-page container">
-    <div class="confirmation-icon">✅</div>
+    <div class="confirmation-icon"><i data-lucide="check-circle"></i></div>
     <h1>Commande confirmée !</h1>
     <p>Merci pour votre commande. Un email de confirmation vous a été envoyé.</p>
-    <p style="margin-bottom:32px">Numéro de commande : <span class="order-num">#SHOP-2025-1042</span></p>
+    <p style="margin-bottom:32px">Numéro de commande : <span class="order-num" id="order-number">#—</span></p>
     <a href="catalogue.html" class="btn btn-primary btn-lg">Continuer mes achats</a>
   </div>
 
@@ -35,7 +36,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="index.html" class="logo" style="color:var(--white);font-size:1.25rem">Style<span style="color:var(--blue-300)">Shop</span></a>
+          <a href="index.html" class="logo" style="color:var(--color-pure-white);font-size:1.25rem">Style<span style="color:var(--color-violet-wash)">.</span></a>
           <p>Votre destination mode préférée.</p>
         </div>
         <div>
